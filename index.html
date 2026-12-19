@@ -366,9 +366,9 @@ section{padding-block:20px 40px}
   </figure>
 
   <h3 class="sub">Dealer parts diagrams by model</h3>
-  <p style="color:var(--mut);margin:6px 0 0">Exploded drawings with every part number, from a New Holland dealer's online catalog. Each opens one section; the page links to that model's other sections. Needs service.</p>
+  <p style="color:var(--mut);margin:6px 0 0">Exploded drawings with every part number, from Messick's, a New Holland dealer. Tap the model, then tap its parts catalog in the results. Needs service.</p>
   <div id="dlinks" class="dl"></div>
-  <p class="status">Model not listed? <a href="https://crop.clintontractor.net/parts/brand/new-holland" target="_blank" rel="noopener" style="color:var(--ink)">Browse every New Holland model</a>.</p>
+  <p class="status">Model not listed? <a href="https://www.messicks.com/vendor/new-holland" target="_blank" rel="noopener" style="color:var(--ink)">Search all New Holland models at Messick's</a>.</p>
 
   <a class="big" href="#models" style="margin-top:24px">Model years and history</a>
   <h3 class="sub">Manuals to keep on the phone</h3>
@@ -613,34 +613,9 @@ fq.addEventListener('input',renderFix);
 list.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;const f=FIX[+b.dataset.ask];$('#aq').value=`${f.q}. I've checked: `;location.hash='ask';setTimeout(()=>{const t=$('#aq');if(!$('#askon').classList.contains('hide')){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},50)});
 
 /* ---------- Parts book ---------- */
-const CT='https://crop.clintontractor.net/equipment/';
+const NHR=p=>['New Holland dealer listing','https://www.newhollandrochester.com/shop/'+p+'/'];
+const MSK=q=>'https://www.messicks.com/search?q='+encodeURIComponent(q);
 const S={
- ct311:['Dealer catalog, 311',CT+'new-holland-311/parts-diagrams/0AE9CBC3-B8BF-E111-9FCE-005056875BD6'],
- ct310:['Dealer catalog, 310',CT+'new-holland-310/parts-diagrams/033-initial-stocking-list-isl'],
- ct273n:['Dealer catalog, 273 needles',CT+'new-holland-273/parts-diagrams/011-needle-yoke-rod-link'],
- ct273p:['Dealer catalog, 273 pickup',CT+'new-holland-273/parts-diagrams/006-pickup'],
- ct269p:['Dealer catalog, 269 pickup',CT+'new-holland-269/parts-diagrams/015-pickup-standard'],
- ct273f:['Dealer catalog, 273 feeder',CT+'new-holland-273/parts-diagrams/008-finger-feed'],
- ct276:['Dealer catalog, 276 knotter',CT+'new-holland-276/parts-diagrams/006-twine-knotter'],
- ct280:['Dealer catalog, 280 knotter',CT+'new-holland-280/parts-diagrams/012-twine-knotter'],
- ct283:['Dealer catalog, 283 knotter',CT+'new-holland-283/parts-diagrams/007-knotter-shaft'],
- ct570:['Dealer catalog, 570 knotter',CT+'new-holland-570/parts-diagrams/041-knotter-twine-565-570'],
- ct570m:['Dealer catalog, 570 metering wheel',CT+'new-holland-570/parts-diagrams/051-2-metering-wheel-europe-r-o-w'],
- ct580:['Dealer catalog, 580',CT+'new-holland-580/parts-diagrams/E07D63C0-B8BF-E111-9FCE-005056875BD6'],
- ctbc:['Dealer catalog, BC5060',CT+'new-holland-bc5060/parts-diagrams/00-100-01-01-initial-stocking-list-bc5060'],
- cth265:['Dealer catalog, Hayliner 265',CT+'new-holland-hayliner-265-twine/parts-diagrams/68-110-af-020-knotter-clutch-assy-twine-standard'],
- ct780a:['Dealer catalog, BR780A',CT+'new-holland-br780a/parts-diagrams/D6FB9AD3-B8BF-E111-9FCE-005056875BD6'],
- ct780:['Dealer catalog, BR780',CT+'new-holland-br780/parts-diagrams/C1490FBF-B8BF-E111-9FCE-005056875BD6'],
- ct770:['Dealer catalog, BR770',CT+'new-holland-br770/parts-diagrams/14-53-follower-roll-backwrap-roller-scraper-60d409'],
- ct7090:['Dealer catalog, BR7090',CT+'new-holland-br7090/parts-diagrams/14-46-tailgate-rolls'],
- ct650:['Dealer catalog, 650',CT+'new-holland-650-nh-round/parts-diagrams/004-tailgate-conveyor'],
- ctpb:['Dealer catalog, Roll-Belt 450/460 pickup',CT+'new-holland-pro-belt-450-rotor-feeder/parts-diagrams/60-223-bd-031-pick-up-assy-standard-2m'],
- ct460:['Dealer catalog, Roll-Belt 460',CT+'new-holland-roll-belt-460/parts-diagrams/88-100-62-03-dia-kit-declutch-48138822'],
- ct688:['Dealer catalog, 688',CT+'new-holland-688/parts-diagrams/022-bale-size-tailgate-indicator'],
- nhr412:['New Holland dealer listing','https://newhollandrochester.com/?p=45722'],
- nhr583:['New Holland dealer listing','https://www.newhollandrochester.com/shop/86641583/'],
- nhr717:['New Holland dealer listing','https://www.newhollandrochester.com/shop/717013/'],
- nhr28211:['New Holland dealer listing','https://www.newhollandrochester.com/shop/28211/'],
  qfsn:['Quality Farm Supply','https://www.qualityfarmsupply.com/products/new-holland-baler-needle-38762-851461'],
  qfsk:['Quality Farm Supply','https://www.qualityfarmsupply.com/products/knife-arm'],
  wc:['Walnut Creek Mfg. listing','https://m.fastline.com/misc/part-detail/misc-sn-wc5018-for-new-holand-new-holland/93e30abe-1ed0-41fd-a38d-ce6f0ecc61db'],
@@ -650,64 +625,64 @@ const S={
  fpcf:['FridayParts','https://www.fridayparts.com/cam-follower-40714nh-for-new-holland-square-baler-65-68-166-178-268-269-270-271-272-273-275-276-277-278-280-281-282-283-316'],
  tbn273:['TractorByNet forum','https://www.tractorbynet.com/forums/threads/new-holland-273-square-bailer.144638/latest'],
  tbn276:['TractorByNet forum','https://tractorbynet.com/forums/threads/nh-276-baler-question.477378/latest'],
- eb39716:['eBay listing','https://www.ebay.com/itm/266972071925'],
  ccw:['Cottage Craft Works','https://cottagecraftworks.com/nh-vintage-square-baler-plunger-bale-parts'],
- psu:['2003 dealer ad (Lancaster Farming)','https://panewsarchive.psu.edu/lccn/sn78001178/2003-11-29/ed-1/seq-186.pdf'],
  koo:['Kooima Ag','https://www.kooimaag.com/products/baler-knife-316-326'],
  zpt:['Zoro','https://www.zoro.com/aftermarket-pickup-teeth-fits-new-holland-baler-271-272-273-276-311-127566/i/G508379186/'],
  zbelt:['Zoro (aftermarket belt)','https://zoro.com/aftermarket-baler-upper-belt-fits-new-holland-br750-br7070-br780a-br7090-br780-fits-case-ih-bhb40-0046/i/G508339586'],
- wm:['Walmart (aftermarket belts)','https://www.walmart.com/ip/883638563'],
  pao267:['Partao','https://partao.com/new-holland-267363-touwhouderschijf-nh575.html'],
  pao644:['Partao','https://partao.com/new-holland-86517364-slipplaat-644.html'],
- agp:['Progressive Forage, mechanic article','https://agproud.com/forage-production/equipment/mechanics-corner-help-your-baler-tie-the-knot'],
- bon:['Bonanza listing','https://www.bonanza.com/items/like/1800801220']
+ agp:['Progressive Forage, mechanic article','https://agproud.com/forage-production/equipment/mechanics-corner-help-your-baler-tie-the-knot']
 };
+const srcOf=k=>Array.isArray(k)?k:S[k];
 const OLD=['268','269','270','271','272','273','275','276','277','278','310','311','315','316','320','326'];
 const MID=['565','568','570','575','580'];
 const BC=['BC5050','BC5060','BC5070','BC5080'];
+const HL=['Hayliner 265','Hayliner 275','Hayliner 275 PLUS'];
+const SQALL=['268','269','270','271','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326'];
+const TWO='Two billhooks are listed for some of the same models (they differ by knotter side or year). Match the old part or give the serial number when ordering.';
 const PB=[
- {c:'Knotter',n:'Twine needle',p:'851461',o:'38762, 80851461, 566796',f:OLD,ok:1,s:['ct273n','ct310','qfsn']},
- {c:'Knotter',n:'Twine needle',p:'86641542',o:'9618196, 89618196',f:['565','568','570','575','BC5050','BC5060','BC5070'],ok:1,s:['ctbc','wc']},
- {c:'Knotter',n:'Twine needle',p:'86641563',f:['580','585','BC5080'],ok:1,s:['ct580']},
- {c:'Knotter',n:'Knife arm (with knife)',p:'86977418',o:'603728, 225937, 179142, 709320',f:[...OLD,'280','281','282','283','285','286',...MID,...BC],ok:1,s:['ct311','rap','qfsk']},
- {c:'Knotter',n:'Billhook',p:'51651616',o:'796734, 717013, 284574, 781181, 145443F',f:['273','311','316','320','326',...MID,...BC],ok:1,s:['ct311','fpb','nhr717'],t:'Older numbers like 717013 now come as this one.'},
- {c:'Knotter',n:'Billhook',p:'708337',f:['283'],ok:1,s:['ct283'],t:'Listed on the 283 knotter shaft page; dealer shows it fits 24 models.'},
- {c:'Knotter',n:'Billhook tongue kit',p:'796738',f:['311'],ok:1,s:['ct311']},
- {c:'Knotter',n:'Billhook pinion',p:'86578202',f:['283','311'],ok:1,s:['ct283','ct311'],t:'Dealer shows it fits about 50 models.'},
- {c:'Knotter',n:'Knotter cam service kit',p:'645744',f:['276','277','280','283'],ok:1,s:['ct276','ct280','ct283'],t:'Dealer shows it fits about 50 models.'},
- {c:'Knotter',n:'Twine finger return spring',p:'143224',f:['276','280'],ok:1,s:['ct280','tbn276'],t:'Only one spring is used per twine finger.'},
- {c:'Knotter',n:'Knotter shear bolt',p:'86578266',f:['273','BC5060'],ok:1,s:['ctbc','tbn273'],t:'Dealer shows it fits 113 models. Buy genuine; soft generic bolts break early.'},
- {c:'Knotter',n:'Billhook pinion shim',p:'773427',f:[],ok:0,s:['agp'],t:'A knotter mechanic uses it under the billhook pinion; check fit for your model.'},
- {c:'Knotter',n:'Knife arm shim, .025 in',p:'195903',f:['286','310','311','315','316','320','565','568','570','575'],ok:0,s:['bon']},
- {c:'Knotter',n:'Twine disc',p:'267363',f:[...MID,'BC5060','BC5070','BC5080'],ok:0,s:['pao267']},
- {c:'Knotter',n:'Knotter clutch',p:'86977192',f:['565','570','575','BC5060','BC5070','Hayliner 265'],ok:1,s:['ct570','cth265']},
- {c:'Knotter',n:'Knotter cam',p:'86977194',f:['565','568','570','575','BC5050','BC5060','BC5070'],ok:1,s:['ct570']},
- {c:'Tying trip',n:'Trip arm',p:'84129325',f:['565','570','575','BC5060'],ok:1,s:['ct570m']},
- {c:'Drive',n:'Flywheel shear bolt',p:'39716',f:['268','269','270','271','272','273'],ok:1,s:['tbn273','eb39716'],t:'Grade 5. Never use a harder bolt.'},
- {c:'Drive',n:'Shear bolt, M10 × 62 mm',p:'9806603',f:[...MID,'BC5060','BC5070','BC5080'],ok:1,s:['ct580']},
- {c:'Drive',n:'Clutch disc',p:'28211',f:['311','316','326','565','570','575'],ok:0,s:['nhr28211'],t:'Dealer lists it for these models; confirm which clutch it goes in.'},
- {c:'Plunger',n:'Plunger knife',p:'9607733',f:['310','311','320'],ok:1,s:['ct311','psu']},
- {c:'Plunger',n:'Plunger knife',p:'625972',f:['316','326','565','568','570','575'],ok:1,s:['koo','psu']},
- {c:'Plunger',n:'Plunger roller bearing',p:'51641996',o:'688282, 44457, 252164',f:['268','269','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326',...MID,...BC],ok:1,s:['ct311','fppb']},
- {c:'Bale chamber',n:'Hay dog spring (torsion)',p:'86505745',o:'32124',f:['268','270','273','275','276','278','310','311','315','316'],ok:1,s:['ct311','ccw']},
- {c:'Bale chamber',n:'Hay dog',p:'86640942',f:['311',...BC],ok:1,s:['ct311','ctbc']},
- {c:'Pickup and feed',n:'Cam follower (pickup and feeder)',p:'40714',f:[...OLD,'280','281','282','283','285','286',...MID,...BC],ok:1,s:['ct311','fpcf']},
- {c:'Pickup and feed',n:'Pickup tooth',p:'127566',f:['271','272','273','276','311'],ok:1,s:['ct311','zpt'],t:'The 311 catalog also lists a newer tooth, 87394243.'},
- {c:'Pickup and feed',n:'Pickup drive chain, 67 links',p:'66241',f:['268','269','272','273','275','276','310','311','326'],ok:1,s:['ct273p','ct269p']},
- {c:'Pickup and feed',n:'Feeder fingers',p:'165031 / 165032',f:['268','269','272','273','275','310'],ok:1,s:['ct273f','ct310'],t:'Also 165029 (273, 275, 310) and 165030 on the same feeder.'},
- {c:'Belts',n:'Main belt, 7 × 420 in',p:'86642412',o:'86641583, 86556992',f:['650','660','BR7060','BR7070','BR7090','BR740A','BR750','BR750A','BR780','BR780A'],ok:1,s:['ct780a','nhr412','nhr583'],t:'Belts per baler, from a seller listing: BR750 takes 6; BR780, BR780A, BR7070 and BR7090 take 8.'},
- {c:'Belts',n:'Upper belt',p:'9843314',f:['640','644','648','678','BR740','BR770','BR7060','BR7080'],ok:0,s:['wm'],t:'Aftermarket listing: BR740 and BR7060 take 6, BR770 takes 8. Check belt length before ordering.'},
- {c:'Belts',n:'Upper belt',p:'86639068',f:['630','634','638','BR730','BR7050'],ok:0,s:['wm']},
- {c:'Belts',n:'Belt, 5 × 60 in',p:'9848759',f:['660','664','678','688','BR770','BR770A','BR780','BR780A'],ok:1,s:['ct770']},
- {c:'Belts',n:'Belt, 7 × 72 in',p:'9845528',f:['5850','644','648','658','BR740','BR750','BR780'],ok:1,s:['ct780']},
- {c:'Belts',n:'Roll scraper blade',p:'86636769',f:['BR7080','BR7090','BR770','BR770A','BR780','BR780A','Roll-Belt 550','Roll-Belt 560'],ok:1,s:['ct7090']},
- {c:'Belts',n:'Scraper blade',p:'9845575',f:['650'],ok:1,s:['ct650'],t:'Dealer shows it fits 25 models.'},
- {c:'Pickup and feed',n:'Pickup band (guard)',p:'86643380',f:['BR7060','BR7070','BR7090','BR740','BR740A','BR750','BR750A','BR780','BR780A'],ok:1,s:['ct780']},
- {c:'Pickup and feed',n:'Pickup band (guard)',p:'84329281',f:['Roll-Belt 450','Roll-Belt 460'],ok:1,s:['ctpb']},
- {c:'Pickup and feed',n:'Pickup tooth (newer number)',p:'87394243',f:['BR780A','311'],ok:0,s:['ct780a','ct311'],t:'Shown as the newer number for the pickup finger on these catalogs.'},
- {c:'Drive',n:'Slip clutch',p:'87028608',f:['BR7070','BR7090','BR740A','BR750A','BR780A','Roll-Belt 450','Roll-Belt 460','Roll-Belt 560'],ok:1,s:['ct460']},
- {c:'Drive',n:'Slip clutch friction plate',p:'86517364',f:['BR740','BR750','BR770','BR780'],ok:0,s:['pao644'],t:'Seller says BR series; confirm which model.'},
- {c:'Electrical',n:'Bale size indicator rope',p:'9828314',f:['650','654','658','660','664','688'],ok:1,s:['ct688']}
+ {c:'Knotter',n:'Twine needle',p:'851461',o:'38762, 80851461, 566796',f:OLD,ok:1,s:[NHR('851461'),'qfsn']},
+ {c:'Knotter',n:'Twine needle',p:'86641542',o:'9618196',f:['565','568','570','575','BC5050','BC5060','BC5070',...HL],ok:1,s:[NHR('86641542'),'wc']},
+ {c:'Knotter',n:'Twine needle',p:'86641563',o:'9807896',f:['580','585','BC5080'],ok:1,s:[NHR('86641563')]},
+ {c:'Knotter',n:'Knife arm (with knife)',p:'86977418',o:'603728, 723889, 709320, 225937, 179142',f:[...SQALL,'565','568','570','575','580','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[NHR('86977418'),'rap','qfsk']},
+ {c:'Knotter',n:'Billhook',p:'51651616',o:'796734, 717013',f:['273','276','278','283','286','310','311','315','316','320','326',...MID,'585',...BC,...HL],ok:1,s:[NHR('51651616'),'fpb'],t:TWO},
+ {c:'Knotter',n:'Billhook',p:'708337',o:'284573, 50353',f:['273','275','276','277','278','282','283','285','286','310','311','315','316','320','326'],ok:1,s:[NHR('708337')],t:TWO},
+ {c:'Knotter',n:'Billhook tongue',p:'796738',f:['311','316','320','326',...MID,'585',...BC,...HL],ok:1,s:[NHR('796738')]},
+ {c:'Knotter',n:'Billhook pinion',p:'86578202',o:'86529481',f:['275','277','278','280','281','282','283','285','286','310','311','315','316','320','326','565','570','575','580','585',...BC,...HL],ok:1,s:[NHR('86578202')]},
+ {c:'Knotter',n:'Billhook pinion shim (washer)',p:'773427',f:['311','316','320','326','565','570','575','580','585','BC5060','BC5070','BC5080',...HL],ok:1,s:[NHR('773427'),'agp'],t:'A knotter mechanic puts it under the billhook pinion so the tongue opens wider.'},
+ {c:'Knotter',n:'Knotter cam service kit',p:'645744',f:[...SQALL.filter(x=>x!=='326'),'565','568','570','575','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[NHR('645744')]},
+ {c:'Knotter',n:'Twine finger return spring',p:'143224',f:[...SQALL,'585','845','846'],ok:1,s:[NHR('143224'),'tbn276'],t:'Only one spring is used per twine finger.'},
+ {c:'Knotter',n:'Knotter shear bolt, 12-24 × 1½ in',p:'86578266',o:'58118',f:['268','269','272','273','275','276','277','280','281','282','285','310','311','315','316','320','326',...MID,...BC,...HL,'630','634','638','845','846','849','850','851','852'],ok:1,s:[NHR('86578266'),'tbn273'],t:'Buy genuine; soft generic bolts break early.'},
+ {c:'Knotter',n:'Knife arm shim, .025 in',p:'195903',f:[...SQALL,...MID,'585',...BC,...HL,'845','846','849','850','851'],ok:1,s:[NHR('195903')]},
+ {c:'Knotter',n:'Twine disc',p:'267363',f:['320','326','565','570','575','580','585','BC5060','BC5070','BC5080',...HL],ok:1,s:[NHR('267363'),'pao267']},
+ {c:'Knotter',n:'Knotter clutch',p:'86977192',o:'848852',f:['565','568','570','575','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[NHR('86977192')]},
+ {c:'Knotter',n:'Knotter cam',p:'86977194',o:'849368',f:['565','568','570','575','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[NHR('86977194')]},
+ {c:'Tying trip',n:'Trip arm',p:'84129325',f:['565','570','575','BC5060'],ok:0,s:[],t:'Found in a dealer catalog that has since closed; no live listing to double-check.'},
+ {c:'Drive',n:'Flywheel shear bolt, 5/16-18 × 2 in',p:'39716',o:'544020',f:['268','269','270','271','272','273','275','280','281','282','285','310','BR740','BR740A'],ok:1,s:[NHR('39716'),'tbn273'],t:'Never use a harder bolt.'},
+ {c:'Drive',n:'Shear bolt, M10 × 62 mm',p:'9806603',o:'9621821',f:[...MID,'BC5060','BC5070','BC5080','Hayliner 275 PLUS'],ok:1,s:[NHR('9806603')]},
+ {c:'Drive',n:'Clutch disc',p:'28211',f:['311','316','326','565','570','575'],ok:0,s:[NHR('28211')],t:'Dealer lists it for these models; confirm which clutch it goes in.'},
+ {c:'Plunger',n:'Plunger knife',p:'9607733',o:'126200',f:['268','269','270','271','272','273','275','276','277','278','310','311','315','320'],ok:1,s:[NHR('9607733')]},
+ {c:'Plunger',n:'Plunger knife',p:'625972',f:['316','326','565','568','570','575','BC5050','BC5060','BC5070',...HL],ok:1,s:[NHR('625972'),'koo']},
+ {c:'Plunger',n:'Plunger roller bearing',p:'51641996',o:'688282',f:[...SQALL,...MID,'585',...BC,...HL],ok:1,s:[NHR('51641996'),'fppb']},
+ {c:'Bale chamber',n:'Hay dog spring',p:'86505745',o:'771477, 32124',f:['278','310','311','315','316','326',...MID,...BC,...HL,'Roll-Belt 450','Roll-Belt 460','Roll-Belt 550','Roll-Belt 560'],ok:1,s:[NHR('86505745'),'ccw']},
+ {c:'Bale chamber',n:'Hay dog',p:'86640942',o:'714862',f:['310','311','315','316','320','326',...MID,...BC,...HL],ok:1,s:[NHR('86640942')]},
+ {c:'Pickup and feed',n:'Cam follower (pickup and feeder)',p:'40714',f:[...SQALL,...MID,...BC,...HL,'851','852'],ok:1,s:[NHR('40714'),'fpcf']},
+ {c:'Pickup and feed',n:'Pickup tooth',p:'127566',o:'37762, 84340730',f:['268','269','270','271','272','273','276','310','311'],ok:1,s:[NHR('127566'),'zpt']},
+ {c:'Pickup and feed',n:'Pickup tine',p:'87394243',o:'87052855, 86632007',f:['268','269','272','273','275','276','277','278','281','282','283','285','286','310','311','315','316','320','326','565','570','575','585','BC5050','BC5080','630','634','638','640','644','648','650','654','658','660','664','678','688','5850','845','846','850','851','852','BR730','BR740','BR740A','BR750','BR750A','BR770','BR770A','BR780','BR780A','BR7050','BR7060','BR7070','BR7080','BR7090','Roll-Belt 450','Roll-Belt 460'],ok:1,s:[NHR('87394243')]},
+ {c:'Pickup and feed',n:'Pickup drive chain, 67 links',p:'66241',f:['268','269','272','273','275','276','310','311','326'],ok:1,s:[NHR('66241')]},
+ {c:'Pickup and feed',n:'Feeder finger',p:'165031',o:'132329',f:['268','269','272','273','275','310'],ok:1,s:[NHR('165031')],t:'Other fingers on the same feeder have their own numbers.'},
+ {c:'Belts',n:'Main belt, 7 × 420 in',p:'86642412',o:'86641583, 86556992',f:['650','654','658','660','664','688','BR740A','BR750','BR750A','BR780','BR780A','BR7060','BR7070','BR7090'],ok:1,s:[NHR('86642412'),NHR('86641583'),'zbelt'],t:'A seller listing says BR750 takes 6; BR780, BR780A, BR7070 and BR7090 take 8.'},
+ {c:'Belts',n:'Belt',p:'86635463',o:'9843314, 86570904, 86550513',f:['640','644','648','678','BR740','BR740A','BR770','BR770A'],ok:1,s:[NHR('86635463')]},
+ {c:'Belts',n:'Belt',p:'86625675',o:'86639068',f:['630','634','638','BR730','BR7050'],ok:1,s:[NHR('86625675')]},
+ {c:'Belts',n:'Belt, 7 × 72 in',p:'9845528',f:['5850','644','648','658','BR740','BR750','BR780'],ok:0,s:[],t:'Found in a dealer catalog that has since closed; no live listing to double-check.'},
+ {c:'Belts',n:'Rub strip',p:'9848759',f:['644','660','664','678','688','BR770','BR770A','BR780','BR780A'],ok:1,s:[NHR('9848759')]},
+ {c:'Belts',n:'Roll scraper blade',p:'86636769',o:'9623646',f:['650','660','664','678','688','BR770','BR770A','BR780','BR780A','BR7080','BR7090','Roll-Belt 550','Roll-Belt 560'],ok:1,s:[NHR('86636769')]},
+ {c:'Belts',n:'Roll scraper blade',p:'9845575',o:'9861601, 9827106, 9621685',f:['630','634','638','640','644','648','650','654','658','5850','BR730','BR740','BR740A','BR750','BR750A','BR7050','BR7060','BR7070','Roll-Belt 450','Roll-Belt 460'],ok:1,s:[NHR('9845575')]},
+ {c:'Pickup and feed',n:'Pickup band (guard)',p:'86643380',f:['BR740','BR740A','BR750','BR750A','BR780','BR780A','BR7060','BR7070','BR7090'],ok:1,s:[NHR('86643380')]},
+ {c:'Pickup and feed',n:'Pickup band (guard)',p:'84329281',f:['Roll-Belt 450','Roll-Belt 460'],ok:1,s:[NHR('84329281')]},
+ {c:'Drive',n:'Slip clutch',p:'87028608',o:'9621888',f:['650','654','658','660','664','678','688','BR750','BR770','BR780','BR740A','BR750A','BR770A','BR780A','BR7070','BR7080','BR7090','Roll-Belt 450','Roll-Belt 460','Roll-Belt 560'],ok:1,s:[NHR('87028608')]},
+ {c:'Drive',n:'Slip clutch lining',p:'86517364',f:['648','650','658','BR740','BR740A','BR750','BR750A','BR770','BR770A','BR780','BR780A','BR7060','BR7070','BR7080','BR7090','Roll-Belt 450','Roll-Belt 460','Roll-Belt 550','Roll-Belt 560'],ok:1,s:[NHR('86517364'),'pao644']},
+ {c:'Electrical',n:'Bale size indicator rope',p:'9828314',o:'9623638',f:['640','644','648','650','654','658','660','664','678','688'],ok:1,s:[NHR('9828314')]}
 ];
 const MODELS=['268','269','270','271','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326','565','568','570','575','580','585','BC5050','BC5060','BC5070','BC5080','Hayliner 265','Hayliner 275','Hayliner 275 PLUS','845','846','849','850','851','852','630','634','638','640','644','648','650','654','658','660','664','678','688','5850','BR730','BR740','BR740A','BR750','BR750A','BR770','BR770A','BR780','BR780A','BR7050','BR7060','BR7070','BR7080','BR7090','Roll-Belt 450','Roll-Belt 460','Roll-Belt 550','Roll-Belt 560'];
 const isSq=m=>/^(2|3|5[0-9]{2}$|BC|Hayliner)/.test(m)&&!/^5850$/.test(m);
@@ -717,7 +692,7 @@ function renderBook(){if(typeof renderExp==='function')try{renderExp()}catch{}
   const m=$('#bm').value,t=$('#bq').value.trim().toLowerCase();
   const a=PB.filter(x=>(!m||x.f.includes(m))&&(!t||[x.n,x.p,x.o,x.c,x.f.join(' '),x.t].join(' ').toLowerCase().includes(t)));
   $('#bcount').textContent=a.length?`${a.length} part${a.length>1?'s':''}${m?' for the '+m:''}.`:'';
-  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">${x.f.length?'Fits: '+esc(x.f.join(', ')):'Fits: not confirmed for a model'}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button>${dealerBtn(x.n,x.p,m||curM())}</div><div class="src">Source: ${x.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
+  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">Fits: ${esc(x.f.filter(v=>MODELS.includes(v)).join(', '))}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button>${dealerBtn(x.n,x.p,m||curM())}</div><div class="src">${x.s.length?'Source: '+x.s.map(k=>{const v=srcOf(k);return `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`}).join(' · ')+' · ':''}<a href="${esc(MSK(x.p))}" target="_blank" rel="noopener">Look it up at Messick's</a></div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
 }
 $('#bm').addEventListener('change',renderBook);$('#bq').addEventListener('input',renderBook);
 async function copyText(b,txt,label){try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Press and hold the number to copy'}setTimeout(()=>{b.textContent=label},2000)}
@@ -730,9 +705,8 @@ $('#pblist').addEventListener('click',e=>{
 });
 
 /* ---------- Diagram links and manuals ---------- */
-const DL=[['268','Feeder (below s/n 12777)','new-holland-268-nh-square-below-s-n-12777/parts-diagrams/014-finger-feed'],['269','Plunger','new-holland-269/parts-diagrams/003-plunger'],['273','Needles','new-holland-273/parts-diagrams/011-needle-yoke-rod-link'],['275','Feeder','new-holland-275/parts-diagrams/017-finger-feed'],['276','Twine knotter','new-holland-276/parts-diagrams/006-twine-knotter'],['277','Twine knotter','new-holland-277/parts-diagrams/013-twine-knotter'],['280','Twine knotter','new-holland-280/parts-diagrams/011-twine-knotter'],['283','Knotter shaft','new-holland-283/parts-diagrams/007-knotter-shaft'],['285','Knotter frame','new-holland-285/parts-diagrams/015-twine-knotter-frame'],['310','Stocking list','new-holland-310/parts-diagrams/033-initial-stocking-list-isl'],['311','Stocking list','new-holland-311/parts-diagrams/0AE9CBC3-B8BF-E111-9FCE-005056875BD6'],['326','Knotter shaft','new-holland-326/parts-diagrams/023-twine-knotter-shaft'],['565','Twine knotter','new-holland-565-small-rectangular/parts-diagrams/37-01-knotter-twine'],['568','Knotter','new-holland-568/parts-diagrams/024-knotter'],['570','Twine knotter','new-holland-570/parts-diagrams/041-knotter-twine-565-570'],['580','Stocking list','new-holland-580/parts-diagrams/E07D63C0-B8BF-E111-9FCE-005056875BD6'],['BC5050','Twine knotter','new-holland-bc5050/parts-diagrams/68-180-01-twine-knotter'],['BC5060','Stocking list','new-holland-bc5060/parts-diagrams/00-100-01-01-initial-stocking-list-bc5060'],['Hayliner 265','Knotter clutch','new-holland-hayliner-265-twine/parts-diagrams/68-110-af-020-knotter-clutch-assy-twine-standard'],
- ['640','Net wrap','new-holland-640-nh-round-1992/parts-diagrams/028-net-wrap'],['650','Pickup','new-holland-650-nh-round/parts-diagrams/007-pick-up-standard'],['654','Drive','new-holland-654/parts-diagrams/003-drive-dd85bc'],['658','Tailgate belts','new-holland-658/parts-diagrams/028-tailgate-belts-conveyor-f94cc5'],['660','Main frame','new-holland-660-nh-round/parts-diagrams/697F1CCB-B8BF-E111-9FCE-005056875BD6'],['678','Declutch kit','new-holland-678/parts-diagrams/050-declutch-kit'],['688','Bale size indicator','new-holland-688/parts-diagrams/022-bale-size-tailgate-indicator'],['BR740','Twine arm','new-holland-br740/parts-diagrams/15-19-twine-arm-pivot-france-prior-to-p-i-n-64680'],['BR740A','Net brake','new-holland-br740a/parts-diagrams/15-79-net-brake'],['BR770','Twine knife','new-holland-br770/parts-diagrams/15-13-twine-knife'],['BR780','Belt tension','new-holland-br780/parts-diagrams/14-33-belt-tension'],['BR780A','Main frame rolls','new-holland-br780a/parts-diagrams/14-10-main-frame-rolls'],['BR7090','Tailgate rolls','new-holland-br7090/parts-diagrams/14-46-tailgate-rolls'],['Roll-Belt 450','All sections','new-holland-roll-belt-450-utility-plus-round'],['Roll-Belt 460','Pickup','new-holland-roll-belt-460/parts-diagrams/60-220-bd-14-var-726989'],['Roll-Belt 550','All sections','new-holland-roll-belt-550'],['Roll-Belt 560','Main frame rolls','new-holland-roll-belt-560-round-variable-chamber/parts-diagrams/62-140-ac-02-main-frame-rolls-standard-pick-up']];
-$('#dlinks').innerHTML=DL.map(([m,s,u])=>`<a href="${CT+u}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>${esc(s)}</span></a>`).join('');
+const DL=MODELS.map(m=>[m,"Messick's parts diagrams",MSK('New Holland '+m)]);
+$('#dlinks').innerHTML=DL.map(([m,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>${esc(s)}</span></a>`).join('');
 const BOOKS=[['Knotter service manual, 273 through 575','Covers the knotters on 273, 275–278, 282–286, 310–326, 420–430, 565, 570, 575. Code 40331007.','https://farmmanualsfast.com/new-holland-baler-knotters-service-manual.html'],['273 parts catalog','Exploded views and part numbers for every 273. Code 87039037.','https://farmmanualsfast.com/products/new-holland-273-baler-parts-catalog'],['273 operator\'s manual','Adjustments, knotter timing and troubleshooting chart.','https://farmmanualsfast.com/products/new-holland-273-hayliner-operators-manual'],['316 parts catalog','Printed book, code 87030304.','https://www.ebay.com/itm/326420432854'],['BR740, BR750, BR770, BR780 service manual','Round baler repair manual, code 87352303.','https://www.emanualonline.com/agriculture/other-agricultural-equipment/balers/new-holland/br-series/br750/new-holland-br740-br750-service-manual-emo-509460']];
 $('#books').innerHTML=BOOKS.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a><div class="meta">${esc(d)}</div></li>`).join('');
 
@@ -796,7 +770,7 @@ function renderGuide(){
   if(G.done){el.innerHTML=head+`<div class="step"><h3>Good. Back to baling.</h3><p style="margin:8px 0 0">If it acts up again, start over here.</p></div><button type="button" class="big solid" data-gto="restart">Start over</button>`;return}
   if(G.c>=f.c.length){
     const dl=G.m&&DL.find(d=>d[0]===G.m);
-    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${dealersWithPhone().map(d=>`<a class="big solid" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}<small>${esc(d.phone)}</small></a>`).join('')}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${CT+dl[2]}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
+    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${dealersWithPhone().map(d=>`<a class="big solid" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}<small>${esc(d.phone)}</small></a>`).join('')}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${esc(dl[2])}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
     return;
   }
   const [h,d]=f.c[G.c],pf=partsFor(h+' '+d,G.m);
@@ -824,13 +798,13 @@ $('#guide').addEventListener('click',e=>{
 
 
 /* ---------- Exploded knotter ---------- */
-const EXP=[[1,'Knotter cam (big gear)',['Knotter cam service kit','Knotter cam']],[2,'Knotter frame',[]],[3,'Billhook pinion',['Billhook pinion']],[4,'Billhook',['Billhook']],[5,'Billhook tongue and roller',['Billhook tongue kit']],[6,'Twine disc and its drive',['Twine disc']],[7,'Twine holder and spring',[]],[8,'Knife arm with knife',['Knife arm (with knife)','Knife arm shim, .025 in']],[9,'Twine finger and return spring',['Twine finger return spring']],[10,'Knotter shear bolt',['Knotter shear bolt']],[11,'Twine needle',['Twine needle']]];
+const EXP=[[1,'Knotter cam (big gear)',['Knotter cam service kit','Knotter cam']],[2,'Knotter frame',[]],[3,'Billhook pinion',['Billhook pinion','Billhook pinion shim (washer)']],[4,'Billhook',['Billhook']],[5,'Billhook tongue and roller',['Billhook tongue']],[6,'Twine disc and its drive',['Twine disc']],[7,'Twine holder and spring',[]],[8,'Knife arm with knife',['Knife arm (with knife)','Knife arm shim, .025 in']],[9,'Twine finger and return spring',['Twine finger return spring']],[10,'Knotter shear bolt',['Knotter shear bolt']],[11,'Twine needle',['Twine needle']]];
 function renderExp(){
   const m=curM();
-  {const d=m&&DL.find(x=>x[0]===m),a=$('#expreal');if(d){a.href=CT+d[2];a.innerHTML=`New Holland's own diagram for the ${esc(m)}<small>${esc(d[1])} · needs service</small>`;a.classList.remove('hide')}else a.classList.add('hide')}
+  {const d=m&&DL.find(x=>x[0]===m),a=$('#expreal');if(d){a.href=d[2];a.innerHTML=`New Holland's own diagram for the ${esc(m)}<small>${esc(d[1])} · needs service</small>`;a.classList.remove('hide')}else a.classList.add('hide')}
   $('#expnote').textContent=m?`Part numbers shown for the ${m}.`:'Pick the baler on Home to see only its part numbers.';
   $('#exprows').innerHTML=EXP.map(([k,name,names])=>{
-    const all=PB.filter(x=>names.includes(x.n)),hit=m?all.filter(x=>x.f.includes(m)):all;
+    const all=PB.filter(x=>names.some(n=>x.n===n||x.n.startsWith(n+',')||x.n.startsWith(n+' ('))),hit=m?all.filter(x=>x.f.includes(m)):all;
     const body=hit.length?hit.map(x=>`<div class="pn">${esc(x.p)}</div><div class="meta">${esc(x.n)}${m?'':' · fits '+esc(x.f.join(', ')||'check model')}${x.ok?'':' · check first'}</div><div class="row" style="margin-top:6px"><button type="button" class="btn" data-ecp="${esc(x.p)}">Copy number</button>${dealerBtn(x.n,x.p,m)}</div>`).join(''):`<div class="meta" style="margin-top:4px">${all.length&&m?`No number saved for the ${esc(m)} yet.`:'No number saved yet.'} Order by model and serial number, or check the dealer diagram below.</div>`;
     return `<div class="er" id="er-${k}"><button type="button" class="eno" data-er="${k}" aria-label="Show part ${k} on the drawing">${k}</button><div><b>${esc(name)}</b>${body}</div></div>`}).join('');
 }
@@ -895,7 +869,7 @@ $('#tundo').addEventListener('click',async()=>{if(!lastDel)return;const p=lastDe
 
 addEventListener('claude:export',e=>{
   e.detail.setRows('#fixlist',FIX.map(f=>({'Baler':f.k==='round'?'Round':'Small square','System':f.s,'Problem':f.q,'Causes and fixes':f.c.map(([h,d])=>h+': '+d).join(' | '),'Note':f.n||''})));
-  e.detail.setRows('#pblist',PB.map(x=>({'Part':x.n,'Number':x.p,'Older numbers':x.o||'','Fits':x.f.join(', '),'Status':x.ok?'Confirmed':'Check first','Note':x.t||'','Sources':x.s.map(k=>S[k][0]+' '+S[k][1]).join(' | ')})));
+  e.detail.setRows('#pblist',PB.map(x=>({'Part':x.n,'Number':x.p,'Older numbers':x.o||'','Fits':x.f.join(', '),'Status':x.ok?'Confirmed':'Check first','Note':x.t||'','Sources':x.s.map(k=>srcOf(k).join(' ')).join(' | ')})));
   e.detail.setRows('#plist',parts.map(p=>({'Part':p.name,'Number':p.num,'Model':p.model,'System':p.cat,'Price':p.price,'Source':p.src,'Notes':p.note})));
 });
 

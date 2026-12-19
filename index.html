@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baler shop guide</title>
-<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler being worked on and save parts dealers, then answer one question at a time with big yes/no buttons to find the cause of a problem such as missed knots or belts slipping, look up part numbers by model, view a numbered exploded drawing of a knotter and labeled drawings, keep a list of saved parts, and call or text a parts order to a dealer in one tap. Works like a pocket shop manual and installs as a home-screen app that works offline.">
+<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler being worked on and save parts dealers, then answer one question at a time with big yes/no buttons to find the cause of a problem such as missed knots or belts slipping, look up part numbers by model, open New Holland parts diagrams for each model, keep a list of saved parts, and call or text a parts order to a dealer in one tap. Works like a pocket shop manual and installs as a home-screen app that works offline.">
 <meta name="theme-color" content="#1f4d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -240,133 +240,8 @@ section{padding-block:20px 40px}
 </style>
 <section id="v-diagrams" class="wrap dg hide">
   <h2>Diagrams</h2>
-  <h3 class="sub" style="margin-top:0">Knotter, taken apart</h3>
-  <p style="color:var(--mut);margin:6px 0 0">Tap a number to see that part. Small square balers, 200 and 300 series and the 565–575 family use this same layout. Simplified drawing, not to scale.</p>
-  <figure class="fig" style="margin-inline:0">
-    <svg id="expsvg" viewBox="0 0 360 540" role="img" aria-label="Exploded drawing of a New Holland style knotter with numbered parts">
-      <defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#9aa59d"/><stop offset="1" stop-color="#5f6b63"/></linearGradient></defs>
-      <g stroke="var(--mut)" stroke-width="1.3" stroke-dasharray="5 4" fill="none">
-        <path d="M150 64 V470"/><path d="M286 120 V290"/><path d="M150 250 L222 262"/><path d="M110 330 L150 300"/><path d="M286 330 L240 300"/><path d="M80 132 L120 112"/>
-      </g>
-      <!-- 1 cam gear -->
-      <ellipse cx="150" cy="58" rx="78" ry="20" fill="#4f5b53"/><ellipse cx="150" cy="52" rx="78" ry="20" fill="url(#mt)" stroke="#3b4540" stroke-width="2"/>
-      
-      <path d="M82 46 l-6 -3 M98 37 l-4 -5 M120 33 l-2 -6 M146 32 v-6 M172 33 l2 -6 M196 37 l4 -5 M214 44 l6 -4" stroke="#3b4540" stroke-width="3"/>
-      <ellipse cx="150" cy="52" rx="18" ry="5" fill="#3b4540"/>
-      <!-- 2 frame -->
-      <path d="M88 104 L212 104 L226 126 L74 126 Z" fill="#8f9a92" stroke="#3b4540" stroke-width="2"/><rect x="74" y="126" width="152" height="10" fill="#6e7a71"/><ellipse cx="150" cy="114" rx="16" ry="5" fill="#3b4540"/><path d="M226 116 L262 116 L262 130 L226 130" fill="#8f9a92" stroke="#3b4540" stroke-width="2"/>
-      <!-- 3 billhook pinion -->
-      <ellipse cx="150" cy="176" rx="24" ry="8" fill="#4f5b53"/><ellipse cx="150" cy="170" rx="24" ry="8" fill="url(#mt)" stroke="#3b4540" stroke-width="2"/><path d="M128 166 l-4 -2 M136 162 l-2 -3 M150 161 v-3 M164 162 l2 -3 M172 166 l4 -2" stroke="#3b4540" stroke-width="2.5"/>
-      <!-- 4 billhook -->
-      <rect x="144" y="190" width="12" height="52" rx="3" fill="url(#mt)" stroke="#3b4540" stroke-width="2"/>
-      <path d="M150 240 C150 272 180 282 190 264 C196 252 184 242 172 250" fill="none" stroke="#3b4540" stroke-width="11" stroke-linecap="round"/><path d="M150 240 C150 272 180 282 190 264" fill="none" stroke="#9aa59d" stroke-width="4" stroke-linecap="round"/>
-      <!-- 5 tongue + roller -->
-      <path d="M222 256 C236 276 252 272 254 258" fill="none" stroke="#c98a2b" stroke-width="8" stroke-linecap="round"/><circle cx="224" cy="254" r="6" fill="#e9b83a" stroke="#3b4540" stroke-width="2"/>
-      <!-- 6 twine disc -->
-      <path d="M270 140 h32 v14 h-32z" fill="#6e7a71" stroke="#3b4540" stroke-width="2"/><path d="M274 140 v14 M282 140 v14 M290 140 v14 M298 140 v14" stroke="#3b4540" stroke-width="1.5"/>
-      <ellipse cx="286" cy="196" rx="38" ry="12" fill="#4f5b53"/><ellipse cx="286" cy="190" rx="38" ry="12" fill="url(#mt)" stroke="#3b4540" stroke-width="2"/>
-      <g fill="var(--card)" stroke="#3b4540" stroke-width="1.5"><path d="M250 188 l10 2 l-10 4z"/><path d="M322 188 l-10 2 l10 4z"/><path d="M280 178 l6 6 l6 -6z"/><path d="M280 202 l6 -6 l6 6z"/></g>
-      <!-- 7 twine holder + spring -->
-      <rect x="252" y="236" width="68" height="14" rx="4" fill="#c9cfca" stroke="#3b4540" stroke-width="2"/>
-      <path d="M286 262 q10 4 0 8 q-10 4 0 8 q10 4 0 8 q-10 4 0 8" fill="none" stroke="#3b4540" stroke-width="3"/>
-      <!-- 8 knife arm -->
-      <path d="M40 300 L126 374" stroke="#556b5c" stroke-width="14" stroke-linecap="round"/><circle cx="40" cy="300" r="10" fill="#3b4540"/><circle cx="40" cy="300" r="4" fill="var(--card)"/>
-      <path d="M116 362 L148 386 L132 396 Z" fill="#d7dcd8" stroke="#3b4540" stroke-width="2"/><circle cx="74" cy="318" r="7" fill="#c98a2b" stroke="#3b4540" stroke-width="2"/>
-      <!-- 9 twine finger + spring -->
-      <path d="M330 330 C306 340 280 344 262 372" fill="none" stroke="#5c6b61" stroke-width="8" stroke-linecap="round"/>
-      <path d="M300 384 q6 -6 12 0 q6 6 12 0 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#3b4540" stroke-width="3"/>
-      <!-- 10 knotter shear bolt -->
-      <g transform="translate(46 150) rotate(-30)"><rect x="0" y="-5" width="40" height="10" fill="#9aa59d" stroke="#3b4540" stroke-width="2"/><rect x="-12" y="-9" width="12" height="18" fill="#6e7a71" stroke="#3b4540" stroke-width="2"/><path d="M8 -5 v10 M14 -5 v10 M20 -5 v10 M26 -5 v10 M32 -5 v10" stroke="#3b4540" stroke-width="1"/></g>
-      <!-- 11 needle -->
-      <path d="M90 534 C100 490 130 466 168 448" fill="none" stroke="#2f3a33" stroke-width="14" stroke-linecap="round"/><circle cx="168" cy="448" r="8" fill="#c98a2b" stroke="#2f3a33" stroke-width="2"/>
-      <g class="co" style="cursor:pointer">
-        <g data-co="1"><circle cx="248" cy="40" r="14"/><text x="248" y="45">1</text></g>
-        <g data-co="2"><circle cx="248" cy="96" r="14"/><text x="248" y="101">2</text></g>
-        <g data-co="3"><circle cx="196" cy="170" r="14"/><text x="196" y="175">3</text></g>
-        <g data-co="4"><circle cx="112" cy="250" r="14"/><text x="112" y="255">4</text></g>
-        <g data-co="5"><circle cx="242" cy="290" r="14"/><text x="242" y="295">5</text></g>
-        <g data-co="6"><circle cx="338" cy="166" r="14"/><text x="338" y="171">6</text></g>
-        <g data-co="7"><circle cx="336" cy="262" r="14"/><text x="336" y="267">7</text></g>
-        <g data-co="8"><circle cx="40" cy="268" r="14"/><text x="40" y="273">8</text></g>
-        <g data-co="9"><circle cx="336" cy="412" r="14"/><text x="336" y="417">9</text></g>
-        <g data-co="10"><circle cx="40" cy="190" r="14"/><text x="40" y="195">10</text></g>
-        <g data-co="11"><circle cx="208" cy="448" r="14"/><text x="208" y="453">11</text></g>
-      </g>
-    </svg>
-  </figure>
-  <a id="expreal" class="big or hide" target="_blank" rel="noopener"></a>
-  <p id="expnote" class="meta"></p>
-  <div id="exprows"></div>
-  <h3 class="sub">How it fits together</h3>
-  <figure class="fig" style="margin-inline:0">
-    <svg viewBox="0 0 360 270" role="img" aria-label="Labeled drawing of a New Holland style twine knotter: billhook, tongue, twine disc, twine holder, knife arm, twine finger and needle">
-      <rect x="40" y="26" width="200" height="40" rx="8" fill="#8f9a92"/>
-      <rect x="40" y="26" width="200" height="10" rx="5" fill="#b3bdb5"/>
-      <circle cx="80" cy="46" r="30" fill="#6e7a71" stroke="#4d5850" stroke-width="3"/>
-      <circle cx="80" cy="46" r="8" fill="#4d5850"/>
-      <path d="M150 66 L150 104" stroke="#4d5850" stroke-width="8"/>
-      <path d="M150 104 C150 132 176 140 186 124 C192 114 182 104 172 110" fill="none" stroke="#3b3f3c" stroke-width="9" stroke-linecap="round"/>
-      <path d="M150 112 C160 128 176 126 178 116" fill="none" stroke="#c98a2b" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="252" cy="104" r="30" fill="#7f8a82" stroke="#4d5850" stroke-width="3"/>
-      <g fill="var(--card)"><path d="M252 74 l-6 10 h12z"/><path d="M282 104 l-10 -6 v12z"/><path d="M252 134 l6 -10 h-12z"/><path d="M222 104 l10 6 v-12z"/></g>
-      <rect x="226" y="70" width="62" height="12" rx="4" fill="#c9cfca" stroke="#4d5850" stroke-width="2" transform="rotate(-8 257 76)"/>
-      <path d="M296 62 q8 4 0 8 q-8 4 0 8 q8 4 0 8" fill="none" stroke="#4d5850" stroke-width="3"/>
-      <path d="M100 74 L196 150" stroke="#556b5c" stroke-width="10" stroke-linecap="round"/>
-      <path d="M186 140 L212 160 L200 166 Z" fill="#d7dcd8" stroke="#4d5850" stroke-width="2"/>
-      <path d="M320 200 C300 180 280 170 270 140" fill="none" stroke="#5c6b61" stroke-width="7" stroke-linecap="round"/>
-      <path d="M150 262 C140 220 180 180 236 150" fill="none" stroke="#2f3a33" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="236" cy="150" r="8" fill="#c98a2b" stroke="#2f3a33" stroke-width="2"/>
-      <path d="M242 148 C262 140 252 120 262 112 M176 118 C200 138 226 150 236 150" fill="none" stroke="#e9b83a" stroke-width="2.5" stroke-dasharray="6 3"/>
-      <g stroke="var(--mut)" stroke-width="1.2" fill="none">
-        <path d="M184 128 L214 192"/><path d="M168 124 L60 150"/><path d="M276 112 L292 112"/><path d="M262 74 L300 20"/>
-        <path d="M150 112 L60 120"/><path d="M200 160 L120 214"/><path d="M314 196 L330 226"/><path d="M180 206 L70 244"/><path d="M80 46 L22 90"/>
-      </g>
-      <text x="196" y="206">Billhook</text>
-      <text x="10" y="155">Tongue + roller</text>
-      <text x="294" y="110">Twine</text><text x="294" y="124">disc</text>
-      <text x="236" y="16">Twine holder + spring</text>
-      <text x="10" y="116">Knotter frame</text>
-      <text x="58" y="224">Knife arm + knife</text>
-      <text x="282" y="242">Twine finger</text>
-      <text x="10" y="258">Needle + roller</text>
-      <text x="4" y="98">Knotter gear</text>
-    </svg>
-    <figcaption>Small square knotter, simplified and not to scale. The dashed line is the twine. The needle brings it up to the twine disc, the billhook ties it, and the knife arm cuts and wipes the knot off.</figcaption>
-  </figure>
-  <figure class="fig" style="margin-inline:0">
-    <svg viewBox="0 0 360 250" role="img" aria-label="Labeled side view of a belt-type round baler: pickup, starter roll, drive roll, belts around the bale, tension arm, tailgate, twine or net wrap">
-      <path d="M8 170 L70 160" stroke="#4d5850" stroke-width="6" stroke-linecap="round"/>
-      <path d="M70 70 Q80 40 140 34 L300 34 Q330 36 334 70 L334 190 Q330 206 300 206 L100 206 Q72 204 70 180 Z" fill="#e7c34f" stroke="#8a6a1a" stroke-width="3"/>
-      <path d="M232 34 L232 206" stroke="#8a6a1a" stroke-width="2" stroke-dasharray="6 4"/>
-      <circle cx="232" cy="34" r="6" fill="#8a6a1a"/>
-      <circle cx="200" cy="122" r="62" fill="#f2d57a" stroke="#a87d22" stroke-width="2"/>
-      <path d="M200 122 m0-12 a12 12 0 1 1 -12 12 a24 24 0 1 1 24 24 a36 36 0 1 1 -36 -36 a48 48 0 1 1 48 48" fill="none" stroke="#c39a3a" stroke-width="2"/>
-      <path d="M152 82 C176 50 232 48 258 80 C282 110 270 160 236 178 C210 192 170 190 150 172" fill="none" stroke="#2f3a33" stroke-width="7"/>
-      <g fill="#556b5c" stroke="#2f3a33" stroke-width="2">
-        <circle cx="140" cy="68" r="10"/><circle cx="208" cy="48" r="8"/><circle cx="290" cy="56" r="10"/><circle cx="310" cy="120" r="10"/><circle cx="290" cy="186" r="10"/><circle cx="132" cy="176" r="10"/><circle cx="112" cy="150" r="8"/>
-      </g>
-      <path d="M150 112 L206 70" stroke="#4d5850" stroke-width="8" stroke-linecap="round"/><circle cx="206" cy="70" r="8" fill="#556b5c" stroke="#2f3a33" stroke-width="2"/>
-      <path d="M60 210 Q90 230 120 210" fill="#6e7a71" stroke="#2f3a33" stroke-width="2"/>
-      <g stroke="#2f3a33" stroke-width="2"><path d="M66 214 l-8 10"/><path d="M78 220 l-6 12"/><path d="M92 222 l-2 12"/><path d="M106 220 l2 12"/></g>
-      <rect x="96" y="40" width="30" height="20" rx="4" fill="#ffffff" stroke="#4d5850" stroke-width="2"/>
-      <circle cx="120" cy="236" r="10" fill="#2f3a33"/>
-      <g stroke="var(--mut)" stroke-width="1.2" fill="none">
-        <path d="M84 222 L30 236"/><path d="M112 150 L30 130"/><path d="M140 68 L40 86"/><path d="M110 40 L60 16"/><path d="M180 98 L176 16"/><path d="M262 92 L310 16"/><path d="M232 206 L262 240"/><path d="M200 122 L250 120"/>
-      </g>
-      <text x="4" y="248">Pickup</text>
-      <text x="4" y="126">Starter roll</text>
-      <text x="4" y="98">Drive roll</text>
-      <text x="4" y="12">Twine / net wrap</text>
-      <text x="150" y="12">Tension arm</text>
-      <text x="272" y="12">Belts</text>
-      <text x="236" y="246">Tailgate split</text>
-      <text x="254" y="126" style="font-size:12px">Bale</text>
-    </svg>
-    <figcaption>Belt-type (Roll-Belt) round baler from the side, simplified. Roll positions vary by model.</figcaption>
-  </figure>
-
-  <h3 class="sub">Dealer parts diagrams by model</h3>
-  <p style="color:var(--mut);margin:6px 0 0">Exploded drawings with every part number, from Messick's, a New Holland dealer. Tap the model, then tap its parts catalog in the results. Needs service.</p>
+  <h3 class="sub" style="margin-top:0">Parts diagrams by model</h3>
+  <p style="color:var(--mut);margin:6px 0 0">New Holland's own exploded drawings with every part number, at Messick's, a New Holland dealer. Each button opens that model with the diagram already showing. Needs service.</p>
   <div id="dlinks" class="dl"></div>
   <p class="status">Model not listed? <a href="https://www.messicks.com/vendor/new-holland" target="_blank" rel="noopener" style="color:var(--ink)">Search all New Holland models at Messick's</a>.</p>
 
@@ -613,6 +488,7 @@ fq.addEventListener('input',renderFix);
 list.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;const f=FIX[+b.dataset.ask];$('#aq').value=`${f.q}. I've checked: `;location.hash='ask';setTimeout(()=>{const t=$('#aq');if(!$('#askon').classList.contains('hide')){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},50)});
 
 /* ---------- Parts book ---------- */
+const MC='https://www.messicks.com/catalogs/new-holland/';
 const NHR=p=>['New Holland dealer listing','https://www.newhollandrochester.com/shop/'+p+'/'];
 const MSK=q=>'https://www.messicks.com/search?q='+encodeURIComponent(q);
 const S={
@@ -639,14 +515,18 @@ const MID=['565','568','570','575','580'];
 const BC=['BC5050','BC5060','BC5070','BC5080'];
 const HL=['Hayliner 265','Hayliner 275','Hayliner 275 PLUS'];
 const SQALL=['268','269','270','271','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326'];
-const TWO='Two billhooks are listed for some of the same models (they differ by knotter side or year). Match the old part or give the serial number when ordering.';
+const TWO='For plastic twine. Some models also list a sisal-twine billhook; match the old part when ordering.';
 const PB=[
  {c:'Knotter',n:'Twine needle',p:'851461',o:'38762, 80851461, 566796',f:OLD,ok:1,s:[NHR('851461'),'qfsn']},
  {c:'Knotter',n:'Twine needle',p:'86641542',o:'9618196',f:['565','568','570','575','BC5050','BC5060','BC5070',...HL],ok:1,s:[NHR('86641542'),'wc']},
  {c:'Knotter',n:'Twine needle',p:'86641563',o:'9807896',f:['580','585','BC5080'],ok:1,s:[NHR('86641563')]},
  {c:'Knotter',n:'Knife arm (with knife)',p:'86977418',o:'603728, 723889, 709320, 225937, 179142',f:[...SQALL,'565','568','570','575','580','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[NHR('86977418'),'rap','qfsk']},
  {c:'Knotter',n:'Billhook',p:'51651616',o:'796734, 717013',f:['273','276','278','283','286','310','311','315','316','320','326',...MID,'585',...BC,...HL],ok:1,s:[NHR('51651616'),'fpb'],t:TWO},
- {c:'Knotter',n:'Billhook',p:'708337',o:'284573, 50353',f:['273','275','276','277','278','282','283','285','286','310','311','315','316','320','326'],ok:1,s:[NHR('708337')],t:TWO},
+ {c:'Knotter',n:'Billhook tongue',p:'708337',o:'284573, 50353',f:['273','275','276','277','278','282','283','285','286','310','311','315','316','320','326'],ok:0,s:[NHR('708337'),['Messick\'s 273 knotter diagram (ref. 38)',MC+'273-nh-square-baler-07-68-07-77/00-complete-machine/012-twine-knotter']],t:'The 273 knotter diagram shows this as the tongue; one dealer lists it as a bill hook. Check the diagram before ordering.'},
+ {c:'Knotter',n:'Billhook (sisal twine)',p:'717011',f:['272','273','311'],ok:1,s:[['Messick\'s 272 knotter diagram',MC+'272-nh-square-baler-07-64-06-68/00-complete-machine/006-006-twine-knotter'],['Messick\'s 273 knotter diagram',MC+'273-nh-square-baler-07-68-07-77/00-complete-machine/012-twine-knotter']],t:'51651616 is the version for plastic twine.'},
+ {c:'Knotter',n:'Billhook pinion',p:'86977124',o:'620683',f:['272','273'],ok:1,s:[['Messick\'s 273 knotter diagram',MC+'273-nh-square-baler-07-68-07-77/00-complete-machine/012-twine-knotter']]},
+ {c:'Knotter',n:'Twine disc (triple)',p:'86977070',o:'64564',f:['272','273','BC5060','BC5070','Hayliner 265'],ok:1,s:[['Messick\'s 273 knotter diagram',MC+'273-nh-square-baler-07-68-07-77/00-complete-machine/012-twine-knotter']]},
+ {c:'Knotter',n:'Twine holder',p:'47918622',o:'95644',f:['268','269','270','271','272','273','275','276','277','278','280','281','282','283','285','286','BC5050','BC5060','BC5070','Hayliner 265'],ok:1,s:[['Messick\'s 273 knotter diagram',MC+'273-nh-square-baler-07-68-07-77/00-complete-machine/012-twine-knotter']],t:'Pin, dowel and bolt are ordered separately.'},
  {c:'Knotter',n:'Billhook tongue',p:'796738',f:['311','316','320','326',...MID,'585',...BC,...HL],ok:1,s:[NHR('796738')]},
  {c:'Knotter',n:'Billhook pinion',p:'86578202',o:'86529481',f:['275','277','278','280','281','282','283','285','286','310','311','315','316','320','326','565','570','575','580','585',...BC,...HL],ok:1,s:[NHR('86578202')]},
  {c:'Knotter',n:'Billhook pinion shim (washer)',p:'773427',f:['311','316','320','326','565','570','575','580','585','BC5060','BC5070','BC5080',...HL],ok:1,s:[NHR('773427'),'agp'],t:'A knotter mechanic puts it under the billhook pinion so the tongue opens wider.'},
@@ -688,11 +568,11 @@ const MODELS=['268','269','270','271','272','273','275','276','277','278','280',
 const isSq=m=>/^(2|3|5[0-9]{2}$|BC|Hayliner)/.test(m)&&!/^5850$/.test(m);
 $('#modellist').innerHTML=MODELS.map(m=>`<option value="${esc(m)}">`).join('');
 $('#bm').innerHTML='<option value="">All models</option><optgroup label="Small square">'+MODELS.filter(isSq).map(m=>`<option>${esc(m)}</option>`).join('')+'</optgroup><optgroup label="Round">'+MODELS.filter(m=>!isSq(m)).map(m=>`<option>${esc(m)}</option>`).join('')+'</optgroup>';
-function renderBook(){if(typeof renderExp==='function')try{renderExp()}catch{}
+function renderBook(){
   const m=$('#bm').value,t=$('#bq').value.trim().toLowerCase();
   const a=PB.filter(x=>(!m||x.f.includes(m))&&(!t||[x.n,x.p,x.o,x.c,x.f.join(' '),x.t].join(' ').toLowerCase().includes(t)));
   $('#bcount').textContent=a.length?`${a.length} part${a.length>1?'s':''}${m?' for the '+m:''}.`:'';
-  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">Fits: ${esc(x.f.filter(v=>MODELS.includes(v)).join(', '))}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button>${dealerBtn(x.n,x.p,m||curM())}</div><div class="src">${x.s.length?'Source: '+x.s.map(k=>{const v=srcOf(k);return `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`}).join(' · ')+' · ':''}<a href="${esc(MSK(x.p))}" target="_blank" rel="noopener">Look it up at Messick's</a></div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
+  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">Fits: ${esc(x.f.filter(v=>MODELS.includes(v)).join(', '))}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button>${dealerBtn(x.n,x.p,m||curM())}</div><div class="src">${x.s.length?'Source: '+x.s.map(k=>{const v=srcOf(k);return `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`}).join(' · ')+' · ':''}<a href="https://www.messicks.com/parts/new-holland/${encodeURIComponent(x.p)}" target="_blank" rel="noopener">See it at Messick's</a></div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
 }
 $('#bm').addEventListener('change',renderBook);$('#bq').addEventListener('input',renderBook);
 async function copyText(b,txt,label){try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Press and hold the number to copy'}setTimeout(()=>{b.textContent=label},2000)}
@@ -705,8 +585,88 @@ $('#pblist').addEventListener('click',e=>{
 });
 
 /* ---------- Diagram links and manuals ---------- */
-const DL=MODELS.map(m=>[m,"Messick's parts diagrams",MSK('New Holland '+m)]);
-$('#dlinks').innerHTML=DL.map(([m,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>${esc(s)}</span></a>`).join('');
+/* ---------- Messick's diagram links: each opens the model with the diagram already selected ---------- */
+
+const KN=(slug,d)=>['Knotter diagram',MC+slug+'/'+d];
+const ALL=u=>['All diagrams',u.startsWith('http')?u:MC+u];
+const LINKS={
+ '268':[KN('268-nh-square-baler-above-s-n-12778-07-64-06','00-complete-machine/006-twine-knotter'),['Knotter, below s/n 12777',MC+'268-nh-square-baler-below-s-n-12777-07-63-07/00-complete-machine/007-007-knotter']],
+ '269':[KN('269-nh-square-baler-08-64-06-68','00-complete-machine/006-twine-knotter')],
+ '270':[KN('270-nh-square-baler-08-61-07-63','00-complete-machine/027-027-knotter-twine-tie-models')],
+ '271':[KN('271-nh-square-baler-08-61-07-64','00-complete-machine/027-027-knotter-twine-tie-models')],
+ '272':[KN('272-nh-square-baler-07-64-06-68','00-complete-machine/006-006-twine-knotter')],
+ '273':[KN('273-nh-square-baler-07-68-07-77','00-complete-machine/012-twine-knotter')],
+ '275':[KN('275-nh-square-baler-01-65-05-71','00-complete-machine/006-006-twine-knotter')],
+ '276':[KN('276-nh-square-baler-07-71-06-76','00-complete-machine/006-twine-knotter')],
+ '277':[KN('277-nh-square-baler-11-68-05-72','00-complete-machine/013-013-twine-knotter')],
+ '278':[KN('278-nh-square-baler-07-71-06-75','00-complete-machine/007-007-knotter')],
+ '280':[KN('280-nh-square-baler-08-61-07-64','00-complete-machine/011-011-twine-knotter')],
+ '281':[KN('281-nh-square-baler-08-64-07-66','00-complete-machine/011-011-twine-knotter')],
+ '282':[KN('282-nh-square-baler-08-66-05-72','00-complete-machine/011-011-twine-knotter')],
+ '283':[KN('283-nh-square-baler-08-72-04-77','00-complete-machine/007-007-knotter-shaft-283-1283')],
+ '285':[KN('285-nh-square-baler-11-67-04-72','00-complete-machine/011-011-twine-knotter')],
+ '286':[KN('286-nh-square-baler-08-72-05-77','00-complete-machine/010-twine-knotter-shaft')],
+ '310':[KN('310-nh-square-baler-01-77-07-81','00-complete-machine/021-twine-knotter')],
+ '311':[KN('311-nh-square-baler-07-82-07-88','00-complete-machine/028-028-twine-knotter-frame')],
+ '315':[KN('315-nh-square-baler-01-77-04-82','00-complete-machine/024-024-twine-group-knotter-frame-assembly')],
+ '316':[KN('316-nh-square-baler-01-83-12-89','00-complete-machine/022-022-twine-knotter-frame')],
+ '320':[['Knotter, after s/n 520823',MC+'320-nh-square-baler-01-76-05-84/00-complete-machine/027-027-knotter-shaft-asn-520823'],['Knotter, up to s/n 520822',MC+'320-nh-square-baler-01-76-05-84/00-complete-machine/026-026-knotter-shaft-used-on-and-bsn-520822']],
+ '326':[KN('326-nh-square-baler-07-85-07-88','00-complete-machine/023-023-twine-knotter-shaft')],
+ '565':[KN('565-nh-square-baler-07-89-08-08','00-complete-machine/043-043-knotter-frame-twine-565-570')],
+ '568':[KN('568-nh-small-square-baler-08-91-12-95','00-complete-machine/025-025-knotter-frame')],
+ '570':[KN('570-nh-square-baler-01-89-08-08','00-complete-machine/043-043-knotter-frame-twine-565-570')],
+ '575':[KN('575-nh-square-baler-07-88-08-08','00-complete-machine/044-1-044-1-knotter-frame-twine-575')],
+ '580':[KN('580-nh-square-baler-02-92-08-08','00-complete-machine/026-026-twine-knotter-frame')],
+ '585':[KN('585-nh-3-tie-in-line-square-baler-01-97-04-99','68-tying-wrapping/06a06-06a06-knotter-frame')],
+ 'BC5050':[ALL('bc5050-small-square-baler-09-08-09-19')],
+ 'BC5060':[ALL('bc5060-small-square-baler-2008-09-08')],
+ 'BC5070':[ALL('bc5070-small-square-baler-2008-09-08'),['Knotter, BC5070 Hayliner (2009)',MC+'bc5070-hayliner-small-square-baler-09-09-12-0/68-tying-wrapping/68-180-02-3-knotter-frame-twine-bc5070-hayliner']],
+ 'BC5080':[ALL('https://www.messicks.com/nh/144593')],
+ 'Hayliner 265':[ALL('hayliner-265-twine-08-22')],
+ 'Hayliner 275':[ALL('hayliner-275-twine-08-22')],
+ 'Hayliner 275 PLUS':[ALL('hayliner-275-plus-north-america-08-22')],
+ '845':[ALL('https://www.messicks.com/nh/142475')],
+ '846':[ALL('https://www.messicks.com/nh/142477')],
+ '849':[ALL('https://www.messicks.com/nh/142481')],
+ '850':[ALL('https://www.messicks.com/nh/142504')],
+ '851':[ALL('https://www.messicks.com/nh/142512')],
+ '852':[ALL('852-nh-round-baler-09-79-06-82')],
+ '630':[ALL('630-nh-round-baler-04-89-08-95')],
+ '634':[ALL('634-nh-round-baler-09-95-09-98')],
+ '638':[ALL('638-nh-round-baler-06-98-06-02')],
+ '640':[['Tailgate and belts',MC+'640-nh-round-baler-1992-01-92-09-95/00-complete-machine/011-011-tailgate-conveyor']],
+ '644':[['Tailgate and belts',MC+'644-nh-round-baler-09-95-09-98/00-complete-machine/012-012-tailgate-conveyor']],
+ '648':[ALL('648-nh-round-baler-08-98-06-02')],
+ '650':[['Tailgate and belts',MC+'650-nh-round-baler-02-92-12-95/00-complete-machine/004-004-tailgate-conveyor']],
+ '654':[ALL('654-nh-round-baler-01-70-12-98')],
+ '658':[['Tailgate and belts',MC+'658-nh-round-baler-08-98-06-02/00-complete-machine/028-028-tailgate-belts-conveyor']],
+ '660':[['Tailgate and belts',MC+'660-nh-round-baler-12-92-09-95/00-complete-machine/005-005-tailgate-conveyor']],
+ '664':[['Tailgate and belts',MC+'664-nh-round-baler-09-96-09-98/00-complete-machine/005-005-tailgate-conveyor']],
+ '678':[ALL('678-nh-round-baler-02-99-06-02')],
+ '688':[['Tailgate and belts',MC+'688-nh-round-baler-08-99-06-02/00-complete-machine/005-005-tailgate-conveyor']],
+ '5850':[ALL('5850-hesston-round-baler-u-s-version-01-80-12')],
+ 'BR730':[ALL('br730-nh-round-baler-07-03-07-05')],
+ 'BR740':[ALL('br740-nh-round-baler-10-03-07-05')],
+ 'BR740A':[ALL('br740a-nh-round-baler-09-05-06-07')],
+ 'BR750':[ALL('br750-nh-round-baler-09-03-07-05')],
+ 'BR750A':[ALL('br750a-nh-round-baler-09-05-06-07')],
+ 'BR770':[['Tailgate rolls',MC+'br770-nh-round-baler-02-03-07-05/14-bale-chamber/14-47-14-47-tailgate-rolls']],
+ 'BR770A':[['Tailgate rolls',MC+'br770a-nh-round-baler-09-05-06-07/14-bale-chamber/14-47-14-47-tailgate-rolls']],
+ 'BR780':[['Tailgate rolls',MC+'br780-nh-round-baler-07-03-07-05/14-bale-chamber/14-46-2-14-46-2-tailgate-rolls-asn-42802']],
+ 'BR780A':[['Tailgate rolls',MC+'br780a-nh-round-baler-09-05-06-07/14-bale-chamber/14-46-14-46-tailgate-rolls']],
+ 'BR7050':[ALL('br7050-nh-round-baler-07-07-02-14')],
+ 'BR7060':[ALL('br7060-nh-round-baler-07-07-02-14')],
+ 'BR7070':[ALL('br7070-nh-round-baler-07-07-02-14')],
+ 'BR7080':[['Tailgate rolls',MC+'br7080-nh-round-baler-07-07-02-14/14-bale-chamber/14-47-14-47-tailgate-rolls']],
+ 'BR7090':[['Tailgate rolls',MC+'br7090-nh-round-baler-07-07-02-14/14-bale-chamber/14-46-14-46-tailgate-rolls-sn-break-before-ycn172444']],
+ 'Roll-Belt 450':[ALL('roll-belt-450-round-baler-variable-chamber-11'),['Roll-Belt 450 Utility',MC+'roll-belt-450-utility-round-baler-03-11']],
+ 'Roll-Belt 460':[ALL('roll-belt-460-round-baler-variable-chamber-11')],
+ 'Roll-Belt 550':[ALL('roll-belt-550-round-baler-variable-chamber-11')],
+ 'Roll-Belt 560':[ALL('roll-belt-560-round-baler-variable-chamber-11')]
+};
+for(const k in LINKS)LINKS[k].forEach(l=>{if(!l[1].includes('#'))l[1]+='#diagram'});
+const DL=MODELS.filter(m=>LINKS[m]).map(m=>[m,LINKS[m][0][0],LINKS[m][0][1]]);
+$('#dlinks').innerHTML=MODELS.filter(m=>LINKS[m]).flatMap(m=>LINKS[m].map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>${esc(l)}</span></a>`)).join('');
 const BOOKS=[['Knotter service manual, 273 through 575','Covers the knotters on 273, 275–278, 282–286, 310–326, 420–430, 565, 570, 575. Code 40331007.','https://farmmanualsfast.com/new-holland-baler-knotters-service-manual.html'],['273 parts catalog','Exploded views and part numbers for every 273. Code 87039037.','https://farmmanualsfast.com/products/new-holland-273-baler-parts-catalog'],['273 operator\'s manual','Adjustments, knotter timing and troubleshooting chart.','https://farmmanualsfast.com/products/new-holland-273-hayliner-operators-manual'],['316 parts catalog','Printed book, code 87030304.','https://www.ebay.com/itm/326420432854'],['BR740, BR750, BR770, BR780 service manual','Round baler repair manual, code 87352303.','https://www.emanualonline.com/agriculture/other-agricultural-equipment/balers/new-holland/br-series/br750/new-holland-br740-br750-service-manual-emo-509460']];
 $('#books').innerHTML=BOOKS.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a><div class="meta">${esc(d)}</div></li>`).join('');
 
@@ -770,7 +730,7 @@ function renderGuide(){
   if(G.done){el.innerHTML=head+`<div class="step"><h3>Good. Back to baling.</h3><p style="margin:8px 0 0">If it acts up again, start over here.</p></div><button type="button" class="big solid" data-gto="restart">Start over</button>`;return}
   if(G.c>=f.c.length){
     const dl=G.m&&DL.find(d=>d[0]===G.m);
-    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${dealersWithPhone().map(d=>`<a class="big solid" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}<small>${esc(d.phone)}</small></a>`).join('')}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${esc(dl[2])}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
+    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${dealersWithPhone().map(d=>`<a class="big solid" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}<small>${esc(d.phone)}</small></a>`).join('')}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${esc(dl[2])}" target="_blank" rel="noopener">${esc(dl[1])} for the ${esc(G.m)}<small>New Holland diagram at Messick's · needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
     return;
   }
   const [h,d]=f.c[G.c],pf=partsFor(h+' '+d,G.m);
@@ -797,20 +757,6 @@ $('#guide').addEventListener('click',e=>{
 });
 
 
-/* ---------- Exploded knotter ---------- */
-const EXP=[[1,'Knotter cam (big gear)',['Knotter cam service kit','Knotter cam']],[2,'Knotter frame',[]],[3,'Billhook pinion',['Billhook pinion','Billhook pinion shim (washer)']],[4,'Billhook',['Billhook']],[5,'Billhook tongue and roller',['Billhook tongue']],[6,'Twine disc and its drive',['Twine disc']],[7,'Twine holder and spring',[]],[8,'Knife arm with knife',['Knife arm (with knife)','Knife arm shim, .025 in']],[9,'Twine finger and return spring',['Twine finger return spring']],[10,'Knotter shear bolt',['Knotter shear bolt']],[11,'Twine needle',['Twine needle']]];
-function renderExp(){
-  const m=curM();
-  {const d=m&&DL.find(x=>x[0]===m),a=$('#expreal');if(d){a.href=d[2];a.innerHTML=`New Holland's own diagram for the ${esc(m)}<small>${esc(d[1])} · needs service</small>`;a.classList.remove('hide')}else a.classList.add('hide')}
-  $('#expnote').textContent=m?`Part numbers shown for the ${m}.`:'Pick the baler on Home to see only its part numbers.';
-  $('#exprows').innerHTML=EXP.map(([k,name,names])=>{
-    const all=PB.filter(x=>names.some(n=>x.n===n||x.n.startsWith(n+',')||x.n.startsWith(n+' ('))),hit=m?all.filter(x=>x.f.includes(m)):all;
-    const body=hit.length?hit.map(x=>`<div class="pn">${esc(x.p)}</div><div class="meta">${esc(x.n)}${m?'':' · fits '+esc(x.f.join(', ')||'check model')}${x.ok?'':' · check first'}</div><div class="row" style="margin-top:6px"><button type="button" class="btn" data-ecp="${esc(x.p)}">Copy number</button>${dealerBtn(x.n,x.p,m)}</div>`).join(''):`<div class="meta" style="margin-top:4px">${all.length&&m?`No number saved for the ${esc(m)} yet.`:'No number saved yet.'} Order by model and serial number, or check the dealer diagram below.</div>`;
-    return `<div class="er" id="er-${k}"><button type="button" class="eno" data-er="${k}" aria-label="Show part ${k} on the drawing">${k}</button><div><b>${esc(name)}</b>${body}</div></div>`}).join('');
-}
-function markExp(k,scroll){document.querySelectorAll('.co g').forEach(g=>g.classList.toggle('on',g.dataset.co==k));document.querySelectorAll('.er').forEach(r=>r.classList.toggle('on',r.id==='er-'+k));if(scroll==='row')$('#er-'+k)?.scrollIntoView({block:'center'});if(scroll==='fig')$('#expsvg').scrollIntoView({block:'start'})}
-$('#expsvg').addEventListener('click',e=>{const g=e.target.closest('[data-co]');if(g)markExp(g.dataset.co,'row')});
-$('#exprows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.er)markExp(b.dataset.er,'fig');else if(b.dataset.ecp)copyText(b,b.dataset.ecp,'Copy number')});
 /* ---------- Views ---------- */
 const VIEWS=['home','fix','parts','diagrams','models','ask'];
 function route(){

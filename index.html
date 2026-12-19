@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baler shop guide</title>
-<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler being worked on and save a parts dealer, then answer one question at a time with big yes/no buttons to find the cause of a problem such as missed knots or belts slipping, look up part numbers by model, view labeled drawings of a knotter and a belt baler, keep a list of saved parts, and text a parts order to the dealer in one tap. Works like a pocket shop manual and installs as a home-screen app that works offline.">
+<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler being worked on and save parts dealers, then answer one question at a time with big yes/no buttons to find the cause of a problem such as missed knots or belts slipping, look up part numbers by model, view labeled drawings of a knotter and a belt baler, keep a list of saved parts, and call or text a parts order to a dealer in one tap. Works like a pocket shop manual and installs as a home-screen app that works offline.">
 <meta name="theme-color" content="#1f4d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -132,6 +132,9 @@ section{padding-block:20px 40px}
 .bcard{margin-top:14px;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
 .bcard .bm{font:700 36px/1 "Barlow Condensed",sans-serif}
 .dealer{margin-top:24px;padding:16px;border-radius:16px;border:3px solid var(--hay)}
+.dl1{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dl1:first-of-type{border-top:0}
+.chk input{width:26px;height:26px}
 .dealer .ph{font:700 30px "Barlow Condensed",sans-serif;user-select:all}
 </style>
 <section id="v-home" class="wrap home hide"><div id="homebox"></div></section>
@@ -384,21 +387,24 @@ section{padding-block:20px 40px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  /* ---------- Jobs (the baler he's working on) and dealer, saved on this phone ---------- */
+  /* ---------- Current baler and parts dealers, saved on this phone ---------- */
 const MK='baler-guide-me';
 const ME=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch{}
-  const jobs=Array.isArray(o.jobs)?o.jobs:(Array.isArray(o.balers)?o.balers.map((b,i)=>({id:'j'+i+Date.now().toString(36),m:b.m,serial:b.serial||'',cust:'',at:Date.now()-i})):[]);
-  return{jobs,dealer:o.dealer||{},name:o.name||'',cur:jobs.some(j=>j.id===o.cur)?o.cur:''}})();
+  const models=(Array.isArray(o.models)?o.models:[...new Set([...(o.jobs||[]).map(j=>j.m),...(o.balers||[]).map(b=>b.m)])]).filter(Boolean).slice(0,10);
+  const cur=typeof o.cur==='string'&&models.includes(o.cur)?o.cur:((o.jobs||[]).find(j=>j.id===o.cur)?.m||'');
+  const dealers=Array.isArray(o.dealers)?o.dealers:(o.dealer&&o.dealer.phone?[{id:'d1',name:o.dealer.name||'',phone:o.dealer.phone,text:true}]:[]);
+  return{models,cur,dealers}})();
 const saveMe=()=>{try{localStorage.setItem(MK,JSON.stringify(ME))}catch{}};
-const curJob=()=>ME.jobs.find(j=>j.id===ME.cur)||null;
-const curM=()=>curJob()?.m||'';
-const serialOf=m=>{const j=curJob();return j&&j.m===m?j.serial||'':''};
-function newJob(m){const same=ME.jobs.find(x=>x.m===m&&!x.cust&&!x.serial);if(same){useJob(same.id);return same}const j={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),m,serial:'',cust:'',at:Date.now()};ME.jobs.unshift(j);ME.jobs=ME.jobs.slice(0,25);ME.cur=j.id;saveMe();return j}
-function useJob(id){const j=ME.jobs.find(x=>x.id===id);if(!j)return;j.at=Date.now();ME.cur=id;ME.jobs.sort((a,b)=>b.at-a.at);saveMe()}
+const curM=()=>ME.cur;
+function pickModel(m){ME.models=[m,...ME.models.filter(x=>x!==m)].slice(0,10);ME.cur=m;saveMe()}
 const digits=x=>String(x||'').replace(/[^\d+]/g,'');
-function smsHref(body){const ph=digits(ME.dealer.phone);if(!ph)return '';const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);return `sms:${ph}${ios?'&':'?'}body=${encodeURIComponent(body)}`}
-function orderText(name,num,m){const ser=m?serialOf(m):'';return `Hi, ${ME.name?'this is '+ME.name+'. ':''}Do you have a ${name}, part number ${num}${m?', for a New Holland '+m:''}${ser?' (serial '+ser+')':''}? Thanks.`}
-function dealerBtn(name,num,m){const h=smsHref(orderText(name,num,m));return h?`<a class="btn or" href="${esc(h)}">Text dealer</a>`:''}
+const isIOS=/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+const smsLink=(ph,body)=>`sms:${digits(ph)}${isIOS?'&':'?'}body=${encodeURIComponent(body)}`;
+const telLink=ph=>`tel:${digits(ph)}`;
+const dname=d=>d.name||d.phone;
+const dealersWithPhone=()=>ME.dealers.filter(d=>digits(d.phone));
+function orderText(name,num,m){return `Hi, do you have a ${name}, part number ${num}${m?', for a New Holland '+m:''}? Thanks.`}
+function dealerBtn(name,num,m){return dealersWithPhone().map(d=>d.text?`<a class="btn or" href="${esc(smsLink(d.phone,orderText(name,num,m)))}">Text ${esc(dname(d))}</a>`:`<a class="btn" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}</a>`).join('')}
 
 /* ---------- Troubleshooting ---------- */
 const FIX=[
@@ -671,38 +677,35 @@ $('#sqtl').innerHTML=SQ.map(([m,a,b])=>`<div class="r"><b>${m}</b><div class="ba
 $('#sqlater').innerHTML=[['Later','565, 570, 575, 580, then the BC5000 series (BC5060, BC5070, BC5080)'],['2022','Hayliner name returns: Hayliner 265, 275 and 275 PLUS']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
 $('#rdsteps').innerHTML=[['1974','Model 850, the first New Holland round baler (chain type, 5×6 bale)'],['1976','Model 845, 4×5 bale'],['1978','Models 846 and 851 (chain)'],['1979','Model 852 (chain)'],['1982','Model 849 (chain)'],['1989','Model 630, the first Roll-Belt (belt type)'],['1991','Models 650 and 660 Roll-Belt'],['1992','Model 640 Silage Special'],['1995','Model 664 Silage Special with Bale-Slice'],['2002','BR700 series: BR740, BR750, BR770, BR780'],['2007','BR7000 series: BR7060, BR7070, BR7090'],['2013','Roll-Belt series replaces the BR7000; today the Roll-Belt 450 Utility PLUS and 560']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
 
-/* ---------- Home: the baler he's working on ---------- */
-let dealerEdit=false;
-const jobLabel=j=>`${esc(j.m)}<small>${[j.cust&&esc(j.cust),j.serial&&'s/n '+esc(j.serial)].filter(Boolean).join(' · ')||(isSq(j.m)?'Small square':'Round')}</small>`;
+/* ---------- Home: the baler he's working on, and his dealers ---------- */
+let dEdit=null;
 const modelGrid=attr=>`<h3>Small square</h3><div class="mbtns">${MODELS.filter(isSq).map(m=>`<button type="button" ${attr}="${esc(m)}">${esc(m)}</button>`).join('')}</div><h3>Round</h3><div class="mbtns">${MODELS.filter(m=>!isSq(m)).map(m=>`<button type="button" ${attr}="${esc(m)}">${esc(m)}</button>`).join('')}</div>`;
 function syncCur(){const m=curM();if(m&&[...$('#bm').options].some(o=>o.value===m))$('#bm').value=m;renderBook()}
+const dForm=d=>`<div class="dl1"><label for="dn">Dealer name</label><input id="dn" value="${esc(d.name)}" autocomplete="off"><label for="dp">Phone number</label><input id="dp" type="tel" value="${esc(d.phone)}" autocomplete="off"><label class="chk" style="margin-top:14px;font-weight:700"><input id="dt" type="checkbox"${d.text?' checked':''}> This number can get text messages</label><button type="button" class="big solid" data-dsave="${esc(d.id)}">Save</button><div class="stack2"><button type="button" class="big" data-dcancel="1">Cancel</button>${d.id!=='new'?`<button type="button" class="big" data-ddel="${esc(d.id)}">Delete</button>`:''}</div></div>`;
 function renderHome(){
-  const j=curJob(),recent=ME.jobs.filter(x=>x.id!==ME.cur).slice(0,8);
+  const m=ME.cur,rec=ME.models.filter(x=>x!==m);
   let h='';
-  if(j)h+=`<div class="bcard"><div class="meta">Working on</div><div class="bm">${esc(j.m)}</div><div class="meta">${isSq(j.m)?'Small square':'Round'}</div>
-<label for="jcust">Customer (if you want)</label><input id="jcust" data-jf="cust" value="${esc(j.cust)}" autocomplete="off">
-<label for="jser">Serial number (if you want)</label><input id="jser" data-jf="serial" value="${esc(j.serial)}" autocomplete="off">
-<div class="stack2"><button type="button" class="big solid" data-go="fix">Troubleshoot</button><button type="button" class="big" data-go="parts">Parts</button></div></div>`;
-  h+=`<h2 class="q" style="margin-top:${j?30:0}px">${j?'Working on a different baler?':'Which baler are you working on?'}</h2>`;
-  if(recent.length)h+=`<h3>Recent</h3>${recent.map(x=>`<button type="button" class="big" data-usejob="${esc(x.id)}">${jobLabel(x)}</button>`).join('')}<p class="meta" style="margin-top:16px">Or tap the model:</p>`;
-  h+=modelGrid('data-newjob');
-  const d=ME.dealer;
-  if(dealerEdit||!digits(d.phone))h+=`<div class="dealer"><h3 style="margin:0">Parts dealer</h3><p style="margin:6px 0 0">Save the parts counter once to call or text orders with one tap.</p>
-<label for="dname">Dealer name</label><input id="dname" value="${esc(d.name||'')}" autocomplete="off">
-<label for="dphone">Parts counter phone number</label><input id="dphone" type="tel" value="${esc(d.phone||'')}" autocomplete="off">
-<label for="myname">Your name, to sign parts texts</label><input id="myname" value="${esc(ME.name)}" autocomplete="off">
-<button type="button" class="big solid" id="dsave" style="margin-top:16px">Save dealer</button>${dealerEdit?'<button type="button" class="big" id="dcancel">Cancel</button>':''}</div>`;
-  else h+=`<div class="dealer"><h3 style="margin:0">${esc(d.name||'Parts dealer')}</h3><div class="ph">${esc(d.phone)}</div><div class="stack2"><a class="big solid" href="tel:${esc(digits(d.phone))}">Call</a><a class="big" href="${esc(smsHref(ME.name?'Hi, this is '+ME.name+'. ':'Hi, '))}">Text</a></div><button type="button" class="big" id="dedit">Change dealer</button></div>`;
-  $('#homebox').innerHTML=h;
+  if(m)h+=`<div class="bcard"><div class="meta">Working on</div><div class="bm">${esc(m)}</div><div class="meta">${isSq(m)?'Small square':'Round'}</div><div class="stack2"><button type="button" class="big solid" data-go="fix">Troubleshoot</button><button type="button" class="big" data-go="parts">Parts</button></div></div>`;
+  h+=`<h2 class="q" style="margin-top:${m?30:0}px">${m?'Working on a different baler?':'Which baler are you working on?'}</h2>`;
+  if(rec.length)h+=`<h3>Recent</h3><div class="mbtns">${rec.map(x=>`<button type="button" data-pickm="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="meta" style="margin-top:16px">Or tap the model:</p>`;
+  h+=modelGrid('data-pickm');
+  h+=`<div class="dealer"><h3 style="margin:0">Parts dealers</h3>${ME.dealers.length?'':'<p style="margin:6px 0 0">Save the parts counters you use, so you can call or text with one tap.</p>'}`;
+  h+=ME.dealers.map(d=>dEdit===d.id?dForm(d):`<div class="dl1"><div style="font-weight:700;font-size:21px">${esc(d.name||'Dealer')}</div><div class="ph">${esc(d.phone)}</div><div class="meta">${d.text?'Takes texts':'Calls only'}</div><div class="stack2"><a class="big solid" href="${esc(telLink(d.phone))}">Call</a>${d.text?`<a class="big" href="${esc(smsLink(d.phone,'Hi, '))}">Text</a>`:`<button type="button" class="big" data-dedit="${esc(d.id)}">Change</button>`}</div>${d.text?`<button type="button" class="big" data-dedit="${esc(d.id)}">Change</button>`:''}</div>`).join('');
+  h+=dEdit==='new'?dForm({id:'new',name:'',phone:'',text:false}):`<button type="button" class="big" data-dadd="1" style="margin-top:14px">${ME.dealers.length?'Add another dealer':'Add a dealer'}</button>`;
+  $('#homebox').innerHTML=h+'</div>';
 }
-$('#homebox').addEventListener('input',e=>{const f=e.target.dataset.jf,j=curJob();if(!f||!j)return;j[f]=e.target.value.trim();saveMe()});
+function afterPick(){gReset();renderGuide();syncCur();renderHome()}
 $('#homebox').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
-  if(ds.newjob||ds.usejob){if(ds.newjob)newJob(ds.newjob);else useJob(ds.usejob);gReset();renderGuide();syncCur();renderHome();scrollTo(0,0);return}
+  if(ds.pickm){pickModel(ds.pickm);afterPick();scrollTo(0,0);return}
   if(ds.go){gReset();renderGuide();syncCur();location.hash=ds.go;return}
-  if(b.id==='dedit'){dealerEdit=true;renderHome();return}
-  if(b.id==='dcancel'){dealerEdit=false;renderHome();return}
-  if(b.id==='dsave'){ME.dealer={name:$('#dname').value.trim(),phone:$('#dphone').value.trim()};ME.name=$('#myname').value.trim();saveMe();dealerEdit=false;renderHome();renderBook();renderParts();renderGuide();toast('Dealer saved.')}
+  if(ds.dadd){dEdit='new';renderHome();$('#dn')?.focus();return}
+  if(ds.dedit){dEdit=ds.dedit;renderHome();return}
+  if(ds.dcancel){dEdit=null;renderHome();return}
+  if(ds.ddel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}ME.dealers=ME.dealers.filter(d=>d.id!==ds.ddel);saveMe();dEdit=null;renderHome();renderBook();renderParts();renderGuide();return}
+  if(ds.dsave){const d={id:ds.dsave==='new'?'d'+Date.now().toString(36):ds.dsave,name:$('#dn').value.trim(),phone:$('#dp').value.trim(),text:$('#dt').checked};
+    if(!digits(d.phone)){$('#dp').focus();toast('Add the phone number first.');return}
+    const i=ME.dealers.findIndex(x=>x.id===d.id);if(i<0)ME.dealers.push(d);else ME.dealers[i]=d;saveMe();dEdit=null;renderHome();renderBook();renderParts();renderGuide();toast('Dealer saved.')}
 });
 
 /* ---------- Fix it: one question at a time ---------- */
@@ -713,8 +716,7 @@ function partsFor(t,m){t=t.toLowerCase();const want=[...new Set(KW.filter(([k])=
 function renderGuide(){
   const el=$('#guide');
   if(!G.k){
-    const j=curJob(),rec=ME.jobs.filter(x=>x.id!==ME.cur).slice(0,4);
-    el.innerHTML=`<h2 class="q">Which baler?</h2>${j?`<button type="button" class="big solid" data-gjob="${esc(j.id)}">${jobLabel(j)}</button>`:''}${rec.map(x=>`<button type="button" class="big" data-gjob="${esc(x.id)}">${jobLabel(x)}</button>`).join('')}<p class="meta" style="margin-top:16px">${ME.jobs.length?'Or tap the model:':'Tap the model:'}</p>${modelGrid('data-gnew')}<p class="meta" style="margin-top:16px">Don't know the model?</p><div class="stack2"><button type="button" class="big" data-gk="square">Small square</button><button type="button" class="big" data-gk="round">Round</button></div>`;
+    el.innerHTML=`<h2 class="q">Which baler?</h2>${ME.models.slice(0,5).map(x=>`<button type="button" class="big${x===ME.cur?' solid':''}" data-gpick="${esc(x)}">${esc(x)}<small>${isSq(x)?'Small square':'Round'}</small></button>`).join('')}<p class="meta" style="margin-top:16px">${ME.models.length?'Or tap the model:':'Tap the model:'}</p>${modelGrid('data-gpick')}<p class="meta" style="margin-top:16px">Don't know the model?</p><div class="stack2"><button type="button" class="big" data-gk="square">Small square</button><button type="button" class="big" data-gk="round">Round</button></div>`;
     return;
   }
   const label=G.m||(G.k==='square'?'Small square':'Round');
@@ -728,7 +730,7 @@ function renderGuide(){
   if(G.done){el.innerHTML=head+`<div class="step"><h3>Good. Back to baling.</h3><p style="margin:8px 0 0">If it acts up again, start over here.</p></div><button type="button" class="big solid" data-gto="restart">Start over</button>`;return}
   if(G.c>=f.c.length){
     const dl=G.m&&DL.find(d=>d[0]===G.m);
-    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${digits(ME.dealer.phone)?`<a class="big solid" href="tel:${esc(digits(ME.dealer.phone))}">Call ${esc(ME.dealer.name||'the dealer')}<small>${esc(ME.dealer.phone)}</small></a>`:''}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${CT+dl[2]}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
+    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${dealersWithPhone().map(d=>`<a class="big solid" href="${esc(telLink(d.phone))}">Call ${esc(dname(d))}<small>${esc(d.phone)}</small></a>`).join('')}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${CT+dl[2]}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
     return;
   }
   const [h,d]=f.c[G.c],pf=partsFor(h+' '+d,G.m);
@@ -740,7 +742,7 @@ $('#guide').addEventListener('click',e=>{
   if(ds.gask){const f=FIX[G.f];$('#aq').value=f?`${f.q}. I've already checked: ${f.c.map(c=>c[0].toLowerCase()).join('; ')}.`:'';$('#am').value=G.m;return}
   if(b.tagName==='A')return;
   if(ds.gcp){copyText(b,ds.gcp,'Copy number');return}
-  if(ds.gjob||ds.gnew){if(ds.gnew)newJob(ds.gnew);else useJob(ds.gjob);G.m=curM();G.k=isSq(G.m)?'square':'round';G.s='';G.f=-1;syncCur();renderHome()}
+  if(ds.gpick){pickModel(ds.gpick);G.m=curM();G.k=isSq(G.m)?'square':'round';G.s='';G.f=-1;syncCur();renderHome()}
   else if(ds.gk){G.k=ds.gk;G.m=''}
   else if(ds.gs)G.s=ds.gs;
   else if(ds.gf){G.f=+ds.gf;G.c=0;G.done=false}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baler shop guide</title>
-<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler type, search a symptom such as missed knots or belts slipping, see likely causes with fixes, look up part numbers by model, view labeled drawings of a knotter and a belt baler, and keep a list of saved parts. Works like a pocket shop manual and installs as a home-screen app that works offline.">
+<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Save your own balers and parts dealer, then answer one question at a time with big yes/no buttons to find the cause of a problem such as missed knots or belts slipping, look up part numbers by model, view labeled drawings of a knotter and a belt baler, keep a list of saved parts, and text a parts order to the dealer in one tap. Works like a pocket shop manual and installs as a home-screen app that works offline.">
 <meta name="theme-color" content="#1f4d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,11 +19,11 @@
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#17201a,#eef1ea);--mut:light-dark(#566159,#a9b4aa);--card:light-dark(#f3f5ef,#17231b);--line:light-dark(#d8ddd2,#2b3b2f);--field:light-dark(#1f4d2e,#16371f);--hl:light-dark(#1f4d2e,#e9b83a);--hay:#e9b83a;--or:#ff5a1f;--orink:#1b1408}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#17201a,#eef1ea);--mut:light-dark(#3f4a42,#c2ccc3);--card:light-dark(#f3f5ef,#17231b);--line:light-dark(#d8ddd2,#2b3b2f);--field:light-dark(#1f4d2e,#16371f);--hl:light-dark(#1f4d2e,#e9b83a);--hay:#e9b83a;--or:#ff5a1f;--orink:#1b1408}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
@@ -64,19 +64,18 @@ header svg{display:block;width:100%;height:clamp(60px,14vw,140px)}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-block:6px;padding-inline:max(8px,3vw)}
-nav a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;text-align:center;line-height:1.1}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding-block:6px;padding-inline:max(8px,3vw)}
+nav a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px;text-align:center;line-height:1.1}
 nav a[aria-current=page]{background:var(--field);color:#fff}
 .safety{background:var(--or);color:var(--orink);font-weight:600;font-size:15px;padding:10px max(16px,4vw)}
 .install{background:var(--hay);color:#1b1408;padding:12px max(16px,4vw);font-weight:600;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .install button{background:none;border:2px solid #1b1408;border-radius:10px;min-height:40px;padding:4px 12px;font-weight:700;color:#1b1408}
 </style>
 <nav aria-label="Sections"><div class="wrap">
+  <a href="#home" data-v="home">Home</a>
   <a href="#fix" data-v="fix">Fix it</a>
   <a href="#parts" data-v="parts">Parts</a>
   <a href="#diagrams" data-v="diagrams">Diagrams</a>
-  <a href="#models" data-v="models">Models</a>
-  <a href="#ask" data-v="ask">Ask</a>
 </div></nav>
 <div id="install" class="install hide"><span>To keep this on the phone: tap the Share button, then <b>Add to Home Screen</b>.</span><button id="instx" type="button">Got it</button></div>
 <div class="safety"><b>Before you reach in:</b> PTO off, engine off, key in your pocket, flywheel stopped. Block a raised tailgate before going under it.</div>
@@ -95,7 +94,7 @@ section{padding-block:20px 40px}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px}
 .card summary{list-style:none;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:14px;cursor:pointer;min-height:56px}
 .card summary::-webkit-details-marker{display:none}
-.card .sym{font-weight:700;font-size:17px}
+.card .sym{font-weight:700;font-size:19px}
 .card .tag{flex:none;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-top:2px}
 .card[open] summary{border-bottom:1px solid var(--line)}
 .card ol{margin:0;padding:12px 14px 4px 34px}
@@ -103,13 +102,43 @@ section{padding-block:20px 40px}
 .card li b{display:block}
 .note{margin:0 14px 12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3e8,#2c1d12);font-size:15px}
 .card .act{padding:0 14px 14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--field);background:var(--bg);font-weight:700;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:12px;border:2px solid var(--field);background:var(--bg);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
 :root[data-theme=dark] .btn{border-color:#3f7a52}
 .btn.solid{background:var(--field);color:#fff}
 .btn.or{background:var(--or);border-color:var(--or);color:var(--orink)}
 .empty{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
 </style>
+<style>
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--field);background:var(--bg);color:var(--ink);font:700 20px/1.2 Barlow,system-ui,sans-serif;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer}
+.big.solid{background:var(--field);color:#fff}
+.big.or{background:var(--or);border-color:var(--or);color:var(--orink)}
+.big.yes{background:#1f7a3a;border-color:#1f7a3a;color:#fff}
+.big small{display:block;font-weight:600;font-size:15px;opacity:.85;margin-top:2px}
+.stack2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stack2 .big{margin-top:0}
+.q{font-size:clamp(28px,6vw,40px);margin-top:4px}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:16px;color:var(--mut)}
+.crumb button{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:700;min-height:44px;padding:0 4px;font-size:17px}
+.step{margin-top:14px;padding:18px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.step h3{font-size:28px;margin-top:4px}
+.step .n{font-weight:700;color:var(--mut);font-size:16px}
+.fitpart{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.mbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.mbtns button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:700 18px Barlow,system-ui,sans-serif;color:var(--ink)}
+.mbtns button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.home h3{font-size:26px;margin-top:22px}
+.home label{display:block;font-weight:700;margin:14px 0 6px}
+.home input{width:100%;min-height:54px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:18px}
+.bcard{margin-top:14px;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.bcard .bm{font:700 36px/1 "Barlow Condensed",sans-serif}
+.dealer{margin-top:24px;padding:16px;border-radius:16px;border:3px solid var(--hay)}
+.dealer .ph{font:700 30px "Barlow Condensed",sans-serif;user-select:all}
+</style>
+<section id="v-home" class="wrap home hide"><div id="homebox"></div></section>
+
 <section id="v-fix" class="wrap">
+  <div id="guide"></div>
+  <details class="card" style="margin-top:30px"><summary><span class="sym">See every problem in a list</span></summary><div style="padding:14px">
   <div class="kind" role="group" aria-label="Baler type">
     <button id="k-square" data-k="square" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="18" rx="2" fill="#e6c25a"/><rect x="3" y="12" width="34" height="5" fill="#f2d57a"/><path d="M13 12V30M27 12V30" stroke="#7a5a16" stroke-width="2"/></svg>Small square</button>
     <button id="k-round" data-k="round" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#e6c25a" stroke="#7a5a16" stroke-width="1.5"/><path d="M20 20 m0-4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12" fill="none" stroke="#7a5a16" stroke-width="1.8"/></svg>Round</button>
@@ -118,6 +147,7 @@ section{padding-block:20px 40px}
   <div id="chips" class="chips" role="group" aria-label="System"></div>
   <p id="fcount" class="count"></p>
   <div id="fixlist"></div>
+  </div></details>
   <p class="count">Adjustment specs differ by model and year. Where this guide says "spec," use the operator's manual for that machine.</p>
 </section>
 
@@ -271,6 +301,7 @@ section{padding-block:20px 40px}
   <div id="dlinks" class="dl"></div>
   <p class="status">Model not listed? <a href="https://crop.clintontractor.net/parts/brand/new-holland" target="_blank" rel="noopener" style="color:var(--ink)">Browse every New Holland model</a>.</p>
 
+  <a class="big" href="#models" style="margin-top:24px">Model years and history</a>
   <h3 class="sub">Manuals to keep on the phone</h3>
   <p style="color:var(--mut);margin:6px 0 0">These work with no service once saved. Buy the PDF, open it on the iPhone, tap Share, then save it to the Books app.</p>
   <ul id="books" class="books"></ul>
@@ -352,6 +383,16 @@ section{padding-block:20px 40px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- His balers and dealer (saved on this phone) ---------- */
+const MK='baler-guide-me';
+const ME=(()=>{try{const o=JSON.parse(localStorage.getItem(MK)||'{}');return{balers:Array.isArray(o.balers)?o.balers:[],dealer:o.dealer||{},name:o.name||'',cur:o.cur||''}}catch{return{balers:[],dealer:{},name:'',cur:''}}})();
+const saveMe=()=>{try{localStorage.setItem(MK,JSON.stringify(ME))}catch{}};
+const serialOf=m=>(ME.balers.find(b=>b.m===m)||{}).serial||'';
+const digits=x=>String(x||'').replace(/[^\d+]/g,'');
+function smsHref(body){const ph=digits(ME.dealer.phone);if(!ph)return '';const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);return `sms:${ph}${ios?'&':'?'}body=${encodeURIComponent(body)}`}
+function orderText(name,num,m){const ser=m?serialOf(m):'';return `Hi, ${ME.name?'this is '+ME.name+'. ':''}Do you have a ${name}, part number ${num}${m?', for a New Holland '+m:''}${ser?' (serial '+ser+')':''}? Thanks.`}
+function dealerBtn(name,num,m){const h=smsHref(orderText(name,num,m));return h?`<a class="btn or" href="${esc(h)}">Text dealer</a>`:''}
 
 /* ---------- Troubleshooting ---------- */
 const FIX=[
@@ -598,7 +639,7 @@ function renderBook(){
   const m=$('#bm').value,t=$('#bq').value.trim().toLowerCase();
   const a=PB.filter(x=>(!m||x.f.includes(m))&&(!t||[x.n,x.p,x.o,x.c,x.f.join(' '),x.t].join(' ').toLowerCase().includes(t)));
   $('#bcount').textContent=a.length?`${a.length} part${a.length>1?'s':''}${m?' for the '+m:''}.`:'';
-  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">${x.f.length?'Fits: '+esc(x.f.join(', ')):'Fits: not confirmed for a model'}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button></div><div class="src">Source: ${x.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
+  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">${x.f.length?'Fits: '+esc(x.f.join(', ')):'Fits: not confirmed for a model'}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button>${dealerBtn(x.n,x.p,m||ME.cur)}</div><div class="src">Source: ${x.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
 }
 $('#bm').addEventListener('change',renderBook);$('#bq').addEventListener('input',renderBook);
 async function copyText(b,txt,label){try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Press and hold the number to copy'}setTimeout(()=>{b.textContent=label},2000)}
@@ -624,10 +665,94 @@ $('#sqtl').innerHTML=SQ.map(([m,a,b])=>`<div class="r"><b>${m}</b><div class="ba
 $('#sqlater').innerHTML=[['Later','565, 570, 575, 580, then the BC5000 series (BC5060, BC5070, BC5080)'],['2022','Hayliner name returns: Hayliner 265, 275 and 275 PLUS']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
 $('#rdsteps').innerHTML=[['1974','Model 850, the first New Holland round baler (chain type, 5×6 bale)'],['1976','Model 845, 4×5 bale'],['1978','Models 846 and 851 (chain)'],['1979','Model 852 (chain)'],['1982','Model 849 (chain)'],['1989','Model 630, the first Roll-Belt (belt type)'],['1991','Models 650 and 660 Roll-Belt'],['1992','Model 640 Silage Special'],['1995','Model 664 Silage Special with Bale-Slice'],['2002','BR700 series: BR740, BR750, BR770, BR780'],['2007','BR7000 series: BR7060, BR7070, BR7090'],['2013','Roll-Belt series replaces the BR7000; today the Roll-Belt 450 Utility PLUS and 560']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
 
+/* ---------- Home: his balers and dealer ---------- */
+let draft=null;
+function newDraft(){return{sel:ME.balers.map(b=>({...b})),dname:ME.dealer.name||'',dphone:ME.dealer.phone||'',name:ME.name}}
+function renderHome(){
+  const box=$('#homebox');
+  if(!draft&&!ME.balers.length)draft=newDraft();
+  if(draft){
+    const on=m=>draft.sel.some(b=>b.m===m);
+    const pick=a=>a.map(m=>`<button type="button" data-pick="${esc(m)}" aria-pressed="${on(m)}">${esc(m)}</button>`).join('');
+    box.innerHTML=`<h2 class="q">Which balers do you work on?</h2><p style="margin:8px 0 0">Tap each one. You can change this any time.</p>
+<h3>Small square</h3><div class="mbtns">${pick(MODELS.filter(isSq))}</div>
+<h3>Round</h3><div class="mbtns">${pick(MODELS.filter(m=>!isSq(m)))}</div>
+${draft.sel.length?`<h3>Serial numbers</h3><p class="meta" style="margin:6px 0 0">From the plate on each baler. Leave it blank if you don't have it.</p>${draft.sel.map(b=>`<label for="ser-${esc(b.m)}">${esc(b.m)} serial number</label><input id="ser-${esc(b.m)}" data-ser="${esc(b.m)}" value="${esc(b.serial||'')}" autocomplete="off">`).join('')}`:''}
+<h3>Your parts dealer</h3>
+<label for="dname">Dealer name</label><input id="dname" value="${esc(draft.dname)}" autocomplete="off">
+<label for="dphone">Parts counter phone number</label><input id="dphone" type="tel" value="${esc(draft.dphone)}" autocomplete="off">
+<label for="myname">Your name, to sign parts texts</label><input id="myname" value="${esc(draft.name)}" autocomplete="off">
+<button type="button" class="big solid" id="hsave" style="margin-top:22px">Save</button>
+${ME.balers.length?'<button type="button" class="big" id="hcancel">Cancel</button>':''}`;
+    return;
+  }
+  box.innerHTML=`<h2 class="q">Your balers</h2>${ME.balers.map(b=>`<div class="bcard"><div class="bm">${esc(b.m)}</div><div class="meta">${isSq(b.m)?'Small square':'Round'}${b.serial?' · Serial '+esc(b.serial):' · No serial saved'}</div><div class="stack2"><button type="button" class="big solid" data-hfix="${esc(b.m)}">Troubleshoot</button><button type="button" class="big" data-hparts="${esc(b.m)}">Parts</button></div></div>`).join('')}
+<div class="dealer"><h3 style="margin:0">${esc(ME.dealer.name||'Parts dealer')}</h3>${digits(ME.dealer.phone)?`<div class="ph">${esc(ME.dealer.phone)}</div><div class="stack2"><a class="big solid" href="tel:${esc(digits(ME.dealer.phone))}">Call</a><a class="big" href="${esc(smsHref(ME.name?'Hi, this is '+ME.name+'. ':'Hi, '))}">Text</a></div>`:'<p style="margin:8px 0 0">No phone number saved yet. Add one to call or text the parts counter with one tap.</p>'}</div>
+<button type="button" class="big" id="hedit" style="margin-top:24px">Change my balers or dealer</button>`;
+}
+function grab(){if(!draft)return;document.querySelectorAll('[data-ser]').forEach(i=>{const b=draft.sel.find(x=>x.m===i.dataset.ser);if(b)b.serial=i.value.trim()});const g=id=>$('#'+id)?.value.trim()??'';draft.dname=g('dname');draft.dphone=g('dphone');draft.name=g('myname')}
+$('#homebox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){grab();const m=b.dataset.pick,i=draft.sel.findIndex(x=>x.m===m);if(i<0)draft.sel.push({m,serial:''});else draft.sel.splice(i,1);const y=scrollY;renderHome();scrollTo(0,y);return}
+  if(b.id==='hsave'){grab();ME.balers=draft.sel;ME.dealer={name:draft.dname,phone:draft.dphone};ME.name=draft.name;if(!ME.balers.some(x=>x.m===ME.cur))ME.cur=ME.balers[0]?.m||'';saveMe();draft=null;gReset();renderHome();renderGuide();if(ME.cur)$('#bm').value=ME.cur;renderBook();renderParts();scrollTo(0,0);toast('Saved.');return}
+  if(b.id==='hcancel'){draft=null;renderHome();return}
+  if(b.id==='hedit'){draft=newDraft();renderHome();scrollTo(0,0);return}
+  if(b.dataset.hfix){const m=b.dataset.hfix;ME.cur=m;saveMe();G.m=m;G.k=isSq(m)?'square':'round';G.s='';G.f=-1;G.c=0;G.done=false;renderGuide();location.hash='fix';return}
+  if(b.dataset.hparts){ME.cur=b.dataset.hparts;saveMe();$('#bm').value=ME.cur;$('#bq').value='';renderBook();location.hash='parts'}
+});
+
+/* ---------- Fix it: one question at a time ---------- */
+const G={m:'',k:'',s:'',f:-1,c:0,done:false};
+function gReset(){G.m=ME.cur||'';G.k=G.m?(isSq(G.m)?'square':'round'):'';G.s='';G.f=-1;G.c=0;G.done=false}
+const KW=[['knife arm','knife arm'],['billhook','billhook'],['tongue','tongue'],['twine disc','twine disc'],['twine finger','twine finger'],['needle','twine needle'],['shear bolt','shear bolt'],['plunger knife','plunger knife'],['plunger roller','plunger roller'],['hay dog','hay dog'],['tine','pickup tooth'],['belt','belt'],['scraper','scraper'],['slip clutch','slip clutch'],['star wheel','trip arm'],['trip arm','trip arm'],['cam roller','cam']];
+function partsFor(t,m){t=t.toLowerCase();const want=[...new Set(KW.filter(([k])=>t.includes(k)).map(x=>x[1]))];if(!want.length)return{hit:false,list:[]};return{hit:true,list:m?PB.filter(x=>x.f.includes(m)&&want.some(w=>x.n.toLowerCase().includes(w))).slice(0,3):[]}}
+function renderGuide(){
+  const el=$('#guide');
+  if(!G.k){
+    el.innerHTML=`<h2 class="q">Which baler?</h2>${ME.balers.map(b=>`<button type="button" class="big solid" data-gm="${esc(b.m)}">${esc(b.m)}<small>${isSq(b.m)?'Small square':'Round'}</small></button>`).join('')}<div class="stack2"><button type="button" class="big" data-gk="square">${ME.balers.length?'Another small square':'Small square'}</button><button type="button" class="big" data-gk="round">${ME.balers.length?'Another round':'Round'}</button></div>${ME.balers.length?'':'<p class="meta" style="margin-top:12px">Tip: put your balers on the Home screen so part numbers show up as you go.</p>'}`;
+    return;
+  }
+  const label=G.m||(G.k==='square'?'Small square':'Round');
+  const cr=[`<button type="button" data-gto="baler">${esc(label)}</button>`];
+  if(G.s)cr.push(`<button type="button" data-gto="sys">${esc(G.s)}</button>`);
+  const crumb=`<div class="crumb">${cr.join('<span>›</span>')}</div>`;
+  if(!G.s){el.innerHTML=crumb+`<h2 class="q">What part of the baler is acting up?</h2><div class="stack2">${SYS[G.k].filter(x=>x!=='All').map(s=>`<button type="button" class="big" data-gs="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;return}
+  if(G.f<0){el.innerHTML=crumb+`<h2 class="q">Which one sounds like it?</h2>${FIX.filter(f=>f.k===G.k&&f.s===G.s).map(f=>`<button type="button" class="big" data-gf="${FIX.indexOf(f)}">${esc(f.q)}</button>`).join('')}`;return}
+  const f=FIX[G.f];
+  const head=crumb+`<h2 class="q" style="font-size:clamp(24px,5vw,32px)">${esc(f.q)}</h2>`;
+  if(G.done){el.innerHTML=head+`<div class="step"><h3>Good. Back to baling.</h3><p style="margin:8px 0 0">If it acts up again, start over here.</p></div><button type="button" class="big solid" data-gto="restart">Start over</button>`;return}
+  if(G.c>=f.c.length){
+    const dl=G.m&&DL.find(d=>d[0]===G.m);
+    el.innerHTML=head+`<div class="step"><h3>Still not fixed?</h3><p style="margin:8px 0 0">Those are the usual causes. Here's what to try next.</p></div>${digits(ME.dealer.phone)?`<a class="big solid" href="tel:${esc(digits(ME.dealer.phone))}">Call ${esc(ME.dealer.name||'the dealer')}<small>${esc(ME.dealer.phone)}</small></a>`:''}<a class="big or" href="#ask" data-gask="1">Ask Claude about it<small>Needs service</small></a>${dl?`<a class="big" href="${CT+dl[2]}" target="_blank" rel="noopener">Parts diagram for the ${esc(G.m)}<small>Needs service</small></a>`:''}<button type="button" class="big" data-gback="1">Back one check</button><button type="button" class="big" data-gto="restart">Start over</button>`;
+    return;
+  }
+  const [h,d]=f.c[G.c],pf=partsFor(h+' '+d,G.m);
+  const parts=pf.hit?(pf.list.length?pf.list.map(x=>`<div class="fitpart"><div class="meta">${esc(x.n)} for the ${esc(G.m)}${x.ok?'':' (check first)'}</div><div class="pn">${esc(x.p)}</div><div class="row" style="margin-top:6px"><button type="button" class="btn" data-gcp="${esc(x.p)}">Copy number</button>${dealerBtn(x.n,x.p,G.m)}</div></div>`).join(''):(G.m?'':'<p class="meta" style="margin-top:10px">Put your baler on the Home screen to see the part number here.</p>')):'';
+  el.innerHTML=head+`<div class="step"><div class="n">Check ${G.c+1} of ${f.c.length}</div><h3>${esc(h)}</h3><p style="margin:8px 0 0">${esc(d)}</p>${G.c===0&&f.n?`<p class="note" style="margin:12px 0 0">${esc(f.n)}</p>`:''}${parts}</div><div class="stack2"><button type="button" class="big yes" data-gyes="1">Yes, that fixed it</button><button type="button" class="big or" data-gno="1">No, next check</button></div>${G.c>0?'<button type="button" class="big" data-gback="1">Back one check</button>':''}`;
+}
+$('#guide').addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
+  if(ds.gask){const f=FIX[G.f];$('#aq').value=f?`${f.q}. I've already checked: ${f.c.map(c=>c[0].toLowerCase()).join('; ')}.`:'';$('#am').value=G.m;return}
+  if(b.tagName==='A')return;
+  if(ds.gcp){copyText(b,ds.gcp,'Copy number');return}
+  if(ds.gm){G.m=ds.gm;G.k=isSq(G.m)?'square':'round';ME.cur=G.m;saveMe()}
+  else if(ds.gk){G.k=ds.gk;G.m=''}
+  else if(ds.gs)G.s=ds.gs;
+  else if(ds.gf){G.f=+ds.gf;G.c=0;G.done=false}
+  else if(ds.gyes)G.done=true;
+  else if(ds.gno)G.c++;
+  else if(ds.gback)G.c=Math.max(0,G.c-1);
+  else if(ds.gto==='baler'){G.k='';G.m='';G.s='';G.f=-1}
+  else if(ds.gto==='sys'){G.s='';G.f=-1}
+  else if(ds.gto==='restart'){gReset()}
+  else return;
+  renderGuide();$('#guide').scrollIntoView({block:'start'});
+});
+
 /* ---------- Views ---------- */
-const VIEWS=['fix','parts','diagrams','models','ask'];
+const VIEWS=['home','fix','parts','diagrams','models','ask'];
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'fix';
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(ME.balers.length?'fix':'home');
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
@@ -648,7 +773,7 @@ const setStat=t=>{pstat.textContent=t};
 function renderParts(){
   const t=$('#pq').value.trim().toLowerCase();
   const a=parts.filter(p=>!t||F.map(k=>p[k]||'').join(' ').toLowerCase().includes(t)).sort((x,y)=>(y.at||0)-(x.at||0));
-  $('#plist').innerHTML=a.length?a.map(p=>`<div class="part"><h3>${esc(p.name)}</h3><div class="pn">${esc(p.num)}</div><div class="meta">${[p.model,p.cat,p.price&&('Paid '+p.price),p.src].filter(Boolean).map(esc).join(' · ')}</div>${p.note?`<p style="margin:6px 0 0">${esc(p.note)}</p>`:''}<div class="row"><button type="button" class="btn" data-copy="${esc(p.id)}">Copy number</button><button type="button" class="btn" data-edit="${esc(p.id)}">Edit</button><button type="button" class="btn" data-del="${esc(p.id)}">Delete</button></div></div>`).join(''):(parts.length?'<p class="empty">No saved part matches that search.</p>':'<p class="empty">Nothing saved yet.</p>');
+  $('#plist').innerHTML=a.length?a.map(p=>`<div class="part"><h3>${esc(p.name)}</h3><div class="pn">${esc(p.num)}</div><div class="meta">${[p.model,p.cat,p.price&&('Paid '+p.price),p.src].filter(Boolean).map(esc).join(' · ')}</div>${p.note?`<p style="margin:6px 0 0">${esc(p.note)}</p>`:''}<div class="row"><button type="button" class="btn" data-copy="${esc(p.id)}">Copy number</button>${dealerBtn(p.name,p.num,p.model)}<button type="button" class="btn" data-edit="${esc(p.id)}">Edit</button><button type="button" class="btn" data-del="${esc(p.id)}">Delete</button></div></div>`).join(''):(parts.length?'<p class="empty">No saved part matches that search.</p>':'<p class="empty">Nothing saved yet.</p>');
   $('#pcopy').classList.toggle('hide',!parts.length);
 }
 $('#pq').addEventListener('input',renderParts);
@@ -755,7 +880,8 @@ let dismissed=false;try{dismissed=localStorage.getItem('baler-guide-install')===
 if(!inClaude&&!standalone&&!dismissed&&/iPhone|iPad/.test(navigator.userAgent))$('#install').classList.remove('hide');
 $('#instx').addEventListener('click',()=>{$('#install').classList.add('hide');try{localStorage.setItem('baler-guide-install','1')}catch{}});
 
-renderChips();renderFix();renderBook();renderParts();route();
+if(ME.cur&&[...$('#bm').options].some(o=>o.value===ME.cur))$('#bm').value=ME.cur;
+gReset();renderHome();renderGuide();renderChips();renderFix();renderBook();renderParts();route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

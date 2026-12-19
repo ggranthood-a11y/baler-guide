@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baler shop guide</title>
+<meta name="claude:search" content="A phone-friendly troubleshooting guide and parts book for New Holland round balers and small square Hayliner balers. Pick the baler type, search a symptom such as missed knots or belts slipping, see likely causes with fixes, look up part numbers by model, view labeled drawings of a knotter and a belt baler, and keep a list of saved parts. Works like a pocket shop manual and installs as a home-screen app that works offline.">
+<meta name="theme-color" content="#1f4d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baler Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#17201a,#eef1ea);--mut:light-dark(#566159,#a9b4aa);--card:light-dark(#f3f5ef,#17231b);--line:light-dark(#d8ddd2,#2b3b2f);--field:light-dark(#1f4d2e,#16371f);--hl:light-dark(#1f4d2e,#e9b83a);--hay:#e9b83a;--or:#ff5a1f;--orink:#1b1408}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--field);color:#f4f1e4;display:flex;flex-direction:column}
+header .t{padding:18px max(16px,4vw) 6px}
+header h1{font-size:clamp(34px,7vw,52px);color:#fff}
+header p{margin:6px 0 0;max-width:30em;font-size:16px;color:#e9ecdf}
+header svg{display:block;width:100%;height:clamp(60px,14vw,140px)}
+</style>
+<header>
+  <div class="t">
+    <h1>Baler shop guide</h1>
+    <p>New Holland round and small square balers: symptoms, fixes, part numbers.</p>
+  </div>
+  <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="110" fill="#2a5e39"/>
+    <path d="M0 74 C80 58 170 66 250 60 C320 55 370 62 400 58 V110 H0Z" fill="#c9a13a"/>
+    <path d="M0 88 C90 78 200 86 400 76 V110 H0Z" fill="#e2b947"/>
+    <g stroke="#9a7420" stroke-width="1.2" opacity=".5"><path d="M0 98 L400 86"/><path d="M0 104 L400 94"/></g>
+    <ellipse cx="300" cy="83" rx="26" ry="4" fill="#00000033"/>
+    <circle cx="296" cy="62" r="20" fill="#d9ad3d" stroke="#a87d22" stroke-width="2"/>
+    <path d="M296 62 m0-6 a6 6 0 1 1 -6 6 a10 10 0 1 1 10 10 a14 14 0 1 1 -14 -14" fill="none" stroke="#a87d22" stroke-width="1.6"/>
+    <ellipse cx="352" cy="77" rx="20" ry="3" fill="#00000033"/>
+    <circle cx="350" cy="62" r="14" fill="#d9ad3d"/><path d="M350 62 m0-4 a4 4 0 1 1 -4 4 a7 7 0 1 1 7 7" fill="none" stroke="#a87d22" stroke-width="1.4"/>
+    <g transform="translate(222 68)"><rect width="34" height="16" fill="#e6c25a"/><rect width="34" height="4" fill="#f2d57a"/><path d="M10 0V16M24 0V16" stroke="#7a5a16" stroke-width="1.4"/></g>
+    <g transform="translate(240 54)"><rect width="34" height="14" fill="#e6c25a"/><rect width="34" height="4" fill="#f2d57a"/><path d="M10 0V14M24 0V14" stroke="#7a5a16" stroke-width="1.4"/></g>
+  </svg>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-block:6px;padding-inline:max(8px,3vw)}
+nav a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;text-align:center;line-height:1.1}
+nav a[aria-current=page]{background:var(--field);color:#fff}
+.safety{background:var(--or);color:var(--orink);font-weight:600;font-size:15px;padding:10px max(16px,4vw)}
+.install{background:var(--hay);color:#1b1408;padding:12px max(16px,4vw);font-weight:600;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.install button{background:none;border:2px solid #1b1408;border-radius:10px;min-height:40px;padding:4px 12px;font-weight:700;color:#1b1408}
+</style>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#fix" data-v="fix">Fix it</a>
+  <a href="#parts" data-v="parts">Parts</a>
+  <a href="#diagrams" data-v="diagrams">Diagrams</a>
+  <a href="#models" data-v="models">Models</a>
+  <a href="#ask" data-v="ask">Ask</a>
+</div></nav>
+<div id="install" class="install hide"><span>To keep this on the phone: tap the Share button, then <b>Add to Home Screen</b>.</span><button id="instx" type="button">Got it</button></div>
+<div class="safety"><b>Before you reach in:</b> PTO off, engine off, key in your pocket, flywheel stopped. Block a raised tailgate before going under it.</div>
+
+<style>
+section{padding-block:20px 40px}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kind button{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:19px;text-align:left;font-family:"Barlow Condensed",sans-serif}
+.kind button[aria-pressed=true]{border-color:var(--field);background:var(--field);color:#fff}
+.kind svg{flex:none;width:38px;height:38px}
+.search{margin-top:14px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--hay);border-color:var(--hay);color:#1b1408}
+.count{color:var(--mut);font-size:14px;margin:14px 0 6px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px}
+.card summary{list-style:none;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:14px;cursor:pointer;min-height:56px}
+.card summary::-webkit-details-marker{display:none}
+.card .sym{font-weight:700;font-size:17px}
+.card .tag{flex:none;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-top:2px}
+.card[open] summary{border-bottom:1px solid var(--line)}
+.card ol{margin:0;padding:12px 14px 4px 34px}
+.card li{margin-bottom:10px}
+.card li b{display:block}
+.note{margin:0 14px 12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3e8,#2c1d12);font-size:15px}
+.card .act{padding:0 14px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--field);background:var(--bg);font-weight:700;color:var(--ink);text-decoration:none}
+:root[data-theme=dark] .btn{border-color:#3f7a52}
+.btn.solid{background:var(--field);color:#fff}
+.btn.or{background:var(--or);border-color:var(--or);color:var(--orink)}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+</style>
+<section id="v-fix" class="wrap">
+  <div class="kind" role="group" aria-label="Baler type">
+    <button id="k-square" data-k="square" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="18" rx="2" fill="#e6c25a"/><rect x="3" y="12" width="34" height="5" fill="#f2d57a"/><path d="M13 12V30M27 12V30" stroke="#7a5a16" stroke-width="2"/></svg>Small square</button>
+    <button id="k-round" data-k="round" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#e6c25a" stroke="#7a5a16" stroke-width="1.5"/><path d="M20 20 m0-4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12" fill="none" stroke="#7a5a16" stroke-width="1.8"/></svg>Round</button>
+  </div>
+  <input id="fq" class="search" type="search" placeholder="Search a symptom: knot, shear bolt, belts…" aria-label="Search symptoms">
+  <div id="chips" class="chips" role="group" aria-label="System"></div>
+  <p id="fcount" class="count"></p>
+  <div id="fixlist"></div>
+  <p class="count">Adjustment specs differ by model and year. Where this guide says "spec," use the operator's manual for that machine.</p>
+</section>
+
+<style>
+.parts h2{font-size:34px}
+.sel{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-top:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.pb{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:var(--bg)}
+.pbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pb h3,.part h3{font-size:22px}
+.badge{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.badge.ok{background:light-dark(#dcefe1,#1e3b27);color:light-dark(#1f4d2e,#cfe9d6)}
+.badge.warn{background:light-dark(#fff0d6,#3a2b10);color:light-dark(#7a4a00,#f5d58f)}
+.pn{font-size:26px;font-weight:700;letter-spacing:.02em;margin:4px 0;user-select:all;overflow-wrap:anywhere;font-family:"Barlow Condensed",sans-serif}
+.meta{color:var(--mut);font-size:15px}
+.src{font-size:14px;color:var(--mut);margin-top:8px}
+.src a{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--mut);align-items:center}
+.mine{margin-top:36px;padding-top:24px;border-top:3px solid var(--hay)}
+.mine form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mine form .full{grid-column:1/-1}
+.mine label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.mine input,.mine select,.mine textarea{width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.mine textarea{min-height:70px}
+@media(max-width:520px){.mine form{grid-template-columns:minmax(0,1fr)}}
+.part{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:var(--bg)}
+.status{color:var(--mut);font-size:15px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+.toast button{background:none;border:0;color:var(--hay);font-weight:700;min-height:40px}
+</style>
+<section id="v-parts" class="wrap parts hide">
+  <h2>Parts book</h2>
+  <p style="color:var(--mut);margin:6px 0 0">Common wear and breakdown parts, gathered from New Holland dealer parts catalogs and parts sellers. Always give the parts counter the model and serial number too.</p>
+  <div class="two">
+    <select id="bm" class="sel" aria-label="Show parts for model"></select>
+    <input id="bq" class="sel" type="search" placeholder="Search: billhook, needle, belt…" aria-label="Search the parts book">
+  </div>
+  <div class="legend"><span class="badge ok">Confirmed</span> Listed for that model in a dealer's New Holland parts catalog, or by two separate sources <span class="badge warn">Check first</span> One source only, or unclear which part it is</div>
+  <p id="bcount" class="count"></p>
+  <div id="pblist"></div>
+
+  <div class="mine">
+    <h2>My parts</h2>
+    <p style="color:var(--mut);margin:6px 0 0">Numbers you've used and trust. Tap "Save to my parts" on anything above, or add your own.</p>
+    <details id="addbox" class="card" style="margin-top:12px"><summary><span class="sym">Add a part</span></summary>
+    <form id="pf" autocomplete="off" style="margin:0;border:0;border-radius:0 0 14px 14px">
+      <div class="full"><label for="pname">Part name</label><input id="pname" required placeholder="e.g. Billhook, left knotter"></div>
+      <div><label for="pnum">Part number</label><input id="pnum" required></div>
+      <div><label for="pmodel">Fits model</label><input id="pmodel" list="modellist" placeholder="e.g. 273"></div>
+      <div><label for="pcat">System</label><select id="pcat"></select></div>
+      <div><label for="pprice">Price paid</label><input id="pprice" inputmode="decimal" placeholder="$"></div>
+      <div class="full"><label for="psrc">Where to get it</label><input id="psrc" placeholder="Dealer, store, or salvage yard"></div>
+      <div class="full"><label for="pnote">Notes</label><textarea id="pnote" placeholder="Serial number break, what it replaced, how many to keep on hand"></textarea></div>
+      <div class="full row" style="margin:0"><button id="psave" class="btn solid" type="submit">Save part</button><button id="pcancel" class="btn hide" type="button">Cancel edit</button></div>
+    </form></details>
+    <input id="pq" class="search" type="search" placeholder="Search my parts" aria-label="Search my parts">
+    <p id="pstat" class="status"></p>
+    <div id="plist"></div>
+    <div class="row"><button id="pcopy" class="btn" type="button">Copy my whole list</button></div>
+  </div>
+</section>
+
+<style>
+.dg h2{font-size:34px}
+.fig{margin-top:14px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto;max-height:440px}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.fig text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.dl a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+.dl a b{font-size:18px;font-family:"Barlow Condensed",sans-serif}
+.dl a span{font-size:13px;color:var(--mut)}
+.books{list-style:none;padding:0;margin:12px 0 0}
+.books li{padding:12px 0;border-bottom:1px solid var(--line)}
+.books a{color:var(--ink);font-weight:700}
+.sub{font-size:26px;margin-top:30px}
+</style>
+<section id="v-diagrams" class="wrap dg hide">
+  <h2>Diagrams</h2>
+  <figure class="fig" style="margin-inline:0">
+    <svg viewBox="0 0 360 270" role="img" aria-label="Labeled drawing of a New Holland style twine knotter: billhook, tongue, twine disc, twine holder, knife arm, twine finger and needle">
+      <rect x="40" y="26" width="200" height="40" rx="8" fill="#8f9a92"/>
+      <rect x="40" y="26" width="200" height="10" rx="5" fill="#b3bdb5"/>
+      <circle cx="80" cy="46" r="30" fill="#6e7a71" stroke="#4d5850" stroke-width="3"/>
+      <circle cx="80" cy="46" r="8" fill="#4d5850"/>
+      <path d="M150 66 L150 104" stroke="#4d5850" stroke-width="8"/>
+      <path d="M150 104 C150 132 176 140 186 124 C192 114 182 104 172 110" fill="none" stroke="#3b3f3c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M150 112 C160 128 176 126 178 116" fill="none" stroke="#c98a2b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="252" cy="104" r="30" fill="#7f8a82" stroke="#4d5850" stroke-width="3"/>
+      <g fill="var(--card)"><path d="M252 74 l-6 10 h12z"/><path d="M282 104 l-10 -6 v12z"/><path d="M252 134 l6 -10 h-12z"/><path d="M222 104 l10 6 v-12z"/></g>
+      <rect x="226" y="70" width="62" height="12" rx="4" fill="#c9cfca" stroke="#4d5850" stroke-width="2" transform="rotate(-8 257 76)"/>
+      <path d="M296 62 q8 4 0 8 q-8 4 0 8 q8 4 0 8" fill="none" stroke="#4d5850" stroke-width="3"/>
+      <path d="M100 74 L196 150" stroke="#556b5c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M186 140 L212 160 L200 166 Z" fill="#d7dcd8" stroke="#4d5850" stroke-width="2"/>
+      <path d="M320 200 C300 180 280 170 270 140" fill="none" stroke="#5c6b61" stroke-width="7" stroke-linecap="round"/>
+      <path d="M150 262 C140 220 180 180 236 150" fill="none" stroke="#2f3a33" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="236" cy="150" r="8" fill="#c98a2b" stroke="#2f3a33" stroke-width="2"/>
+      <path d="M242 148 C262 140 252 120 262 112 M176 118 C200 138 226 150 236 150" fill="none" stroke="#e9b83a" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <g stroke="var(--mut)" stroke-width="1.2" fill="none">
+        <path d="M184 128 L214 192"/><path d="M168 124 L60 150"/><path d="M276 112 L292 112"/><path d="M262 74 L300 20"/>
+        <path d="M150 112 L60 120"/><path d="M200 160 L120 214"/><path d="M314 196 L330 226"/><path d="M180 206 L70 244"/><path d="M80 46 L22 90"/>
+      </g>
+      <text x="196" y="206">Billhook</text>
+      <text x="10" y="155">Tongue + roller</text>
+      <text x="294" y="110">Twine</text><text x="294" y="124">disc</text>
+      <text x="236" y="16">Twine holder + spring</text>
+      <text x="10" y="116">Knotter frame</text>
+      <text x="58" y="224">Knife arm + knife</text>
+      <text x="282" y="242">Twine finger</text>
+      <text x="10" y="258">Needle + roller</text>
+      <text x="4" y="98">Knotter gear</text>
+    </svg>
+    <figcaption>Small square knotter, simplified and not to scale. The dashed line is the twine. The needle brings it up to the twine disc, the billhook ties it, and the knife arm cuts and wipes the knot off.</figcaption>
+  </figure>
+  <figure class="fig" style="margin-inline:0">
+    <svg viewBox="0 0 360 250" role="img" aria-label="Labeled side view of a belt-type round baler: pickup, starter roll, drive roll, belts around the bale, tension arm, tailgate, twine or net wrap">
+      <path d="M8 170 L70 160" stroke="#4d5850" stroke-width="6" stroke-linecap="round"/>
+      <path d="M70 70 Q80 40 140 34 L300 34 Q330 36 334 70 L334 190 Q330 206 300 206 L100 206 Q72 204 70 180 Z" fill="#e7c34f" stroke="#8a6a1a" stroke-width="3"/>
+      <path d="M232 34 L232 206" stroke="#8a6a1a" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="232" cy="34" r="6" fill="#8a6a1a"/>
+      <circle cx="200" cy="122" r="62" fill="#f2d57a" stroke="#a87d22" stroke-width="2"/>
+      <path d="M200 122 m0-12 a12 12 0 1 1 -12 12 a24 24 0 1 1 24 24 a36 36 0 1 1 -36 -36 a48 48 0 1 1 48 48" fill="none" stroke="#c39a3a" stroke-width="2"/>
+      <path d="M152 82 C176 50 232 48 258 80 C282 110 270 160 236 178 C210 192 170 190 150 172" fill="none" stroke="#2f3a33" stroke-width="7"/>
+      <g fill="#556b5c" stroke="#2f3a33" stroke-width="2">
+        <circle cx="140" cy="68" r="10"/><circle cx="208" cy="48" r="8"/><circle cx="290" cy="56" r="10"/><circle cx="310" cy="120" r="10"/><circle cx="290" cy="186" r="10"/><circle cx="132" cy="176" r="10"/><circle cx="112" cy="150" r="8"/>
+      </g>
+      <path d="M150 112 L206 70" stroke="#4d5850" stroke-width="8" stroke-linecap="round"/><circle cx="206" cy="70" r="8" fill="#556b5c" stroke="#2f3a33" stroke-width="2"/>
+      <path d="M60 210 Q90 230 120 210" fill="#6e7a71" stroke="#2f3a33" stroke-width="2"/>
+      <g stroke="#2f3a33" stroke-width="2"><path d="M66 214 l-8 10"/><path d="M78 220 l-6 12"/><path d="M92 222 l-2 12"/><path d="M106 220 l2 12"/></g>
+      <rect x="96" y="40" width="30" height="20" rx="4" fill="#ffffff" stroke="#4d5850" stroke-width="2"/>
+      <circle cx="120" cy="236" r="10" fill="#2f3a33"/>
+      <g stroke="var(--mut)" stroke-width="1.2" fill="none">
+        <path d="M84 222 L30 236"/><path d="M112 150 L30 130"/><path d="M140 68 L40 86"/><path d="M110 40 L60 16"/><path d="M180 98 L176 16"/><path d="M262 92 L310 16"/><path d="M232 206 L262 240"/><path d="M200 122 L250 120"/>
+      </g>
+      <text x="4" y="248">Pickup</text>
+      <text x="4" y="126">Starter roll</text>
+      <text x="4" y="98">Drive roll</text>
+      <text x="4" y="12">Twine / net wrap</text>
+      <text x="150" y="12">Tension arm</text>
+      <text x="272" y="12">Belts</text>
+      <text x="236" y="246">Tailgate split</text>
+      <text x="254" y="126" style="font-size:12px">Bale</text>
+    </svg>
+    <figcaption>Belt-type (Roll-Belt) round baler from the side, simplified. Roll positions vary by model.</figcaption>
+  </figure>
+
+  <h3 class="sub">Dealer parts diagrams by model</h3>
+  <p style="color:var(--mut);margin:6px 0 0">Exploded drawings with every part number, from a New Holland dealer's online catalog. Each opens one section; the page links to that model's other sections. Needs service.</p>
+  <div id="dlinks" class="dl"></div>
+  <p class="status">Model not listed? <a href="https://crop.clintontractor.net/parts/brand/new-holland" target="_blank" rel="noopener" style="color:var(--ink)">Browse every New Holland model</a>.</p>
+
+  <h3 class="sub">Manuals to keep on the phone</h3>
+  <p style="color:var(--mut);margin:6px 0 0">These work with no service once saved. Buy the PDF, open it on the iPhone, tap Share, then save it to the Books app.</p>
+  <ul id="books" class="books"></ul>
+</section>
+
+<style>
+.tl{margin-top:12px}
+.tl .r{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;min-height:30px;font-size:15px}
+.tl .bar{position:relative;height:18px;border-radius:4px;background:var(--card)}
+.tl .bar span{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--hay)}
+.tl .bar i{position:absolute;top:0;font-style:normal;font-size:13px;line-height:18px;color:var(--mut);white-space:nowrap}
+.axis{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;font-size:13px;color:var(--mut)}
+.axis div{display:flex;justify-content:space-between}
+.steps{list-style:none;padding:0;margin:12px 0 0}
+.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li span{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;color:var(--hl)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.tip{margin-top:28px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+</style>
+<section id="v-models" class="wrap hide">
+  <div class="mgrid">
+    <div>
+      <h2 style="font-size:34px">Small square balers</h2>
+      <p class="status">Years built, from a collector's production list (about).</p>
+      <div class="axis"><span></span><div><span>1960</span><span>1975</span><span>1990</span></div></div>
+      <div id="sqtl" class="tl"></div>
+      <ul class="steps" id="sqlater"></ul>
+    </div>
+    <div>
+      <h2 style="font-size:34px">Round balers</h2>
+      <p class="status">Year each model or series came out, from New Holland's own history.</p>
+      <ul class="steps" id="rdsteps"></ul>
+    </div>
+  </div>
+  <div class="tip">
+    <h3 style="font-size:24px">Order by serial number, not just model</h3>
+    <p style="margin:6px 0 0">Parts can change partway through a model's run. The 268, for one, splits its parts book at serial number 12777/12778. Write the model and serial off the baler's plate and keep them with each part you save.</p>
+  </div>
+  <p class="status" style="margin-top:20px">This guide is an independent tool, not made by or affiliated with New Holland.</p>
+</section>
+
+<style>
+.ask h2{font-size:34px}
+.ask label{display:block;font-weight:700;margin:14px 0 6px}
+.ask textarea,.ask input[type=text]{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.ask textarea{min-height:130px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+.out{margin-top:16px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;font-size:16px}
+</style>
+<section id="v-ask" class="wrap ask hide">
+  <h2>Ask about a problem</h2>
+  <div id="askoff" class="tip hide" style="margin-top:12px">
+    <p style="margin:0">Ask uses Claude, so it needs phone service and a Claude account. Everything else in this app works without service.</p>
+    <div class="row"><a class="btn or" href="https://claude.ai/artifact/PfVGNamEjBtcZmBjqe8RGF" target="_blank" rel="noopener">Open Ask in Claude</a></div>
+  </div>
+  <div id="askon">
+    <p style="color:var(--mut);margin:6px 0 0">Describe what the baler is doing. Claude answers like a mechanic would: likely causes in order, how to check each, and the fix.</p>
+    <label for="am">Baler model</label>
+    <input id="am" type="text" list="modellist" placeholder="e.g. 273 or BR780" autocomplete="off">
+    <label for="aq">What's it doing?</label>
+    <textarea id="aq" placeholder="e.g. Left knotter misses every few bales, twine is left hanging on the billhook"></textarea>
+    <div class="row">
+      <button id="ago" class="btn or" disabled>Ask</button>
+      <button id="astop" class="btn hide">Stop</button>
+      <label id="awebw" class="chk hide"><input id="aweb" type="checkbox"> Search the web too</label>
+    </div>
+    <p id="astat" class="status">Getting Ask ready…</p>
+    <div id="aout" class="out hide" aria-live="polite"></div>
+    <div id="asrc" class="src"></div>
+    <p class="status">Answers can be wrong. Confirm any part number for the model and serial number before ordering.</p>
+  </div>
+</section>
+<datalist id="modellist"></datalist>
+
+<div id="toast" class="toast hide" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Troubleshooting ---------- */
+const FIX=[
+{k:'square',s:'Knotter',q:'Knot left on the billhook (twine hanging from knotter)',c:[
+ ['Knife arm / stripper not wiping the knot off','The knife arm should sweep the knot off the billhook every cycle. Check for a worn or bent knife arm, worn wiper edge, or a loose arm cam roller.'],
+ ['Billhook tongue spring too tight','Too much tongue tension holds the knot. Back the tongue spring off a little at a time and test tie by hand.'],
+ ['Rough or rusty billhook','Polish the billhook and tongue with fine emery cloth. Rust after storage is the most common cause early in the season.'],
+ ['Dull twine knife','A dull knife drags instead of cutting, so the knot never releases. Sharpen or replace it.']],
+ n:'Hand-cycle the knotter with the PTO off and the flywheel stopped to watch a tie happen slowly.'},
+{k:'square',s:'Knotter',q:'Missed tie, twine pulls out of the twine disc (holder)',c:[
+ ['Twine holder spring too loose','The holder must grip the twine end until the next tie. Tighten the holder spring in small steps until a pull test holds.'],
+ ['Worn twine disc or holder','Grooves worn smooth will not grip. Replace the disc or holder if notches are rounded over.'],
+ ['Needle not laying twine into the disc','Check needle height and that the needle reaches the disc. A bent needle misses the disc. Set needle position to spec.'],
+ ['Twine disc timing off','The disc should turn one notch per tie. Check the disc drive worm and pinion for wear.']]},
+{k:'square',s:'Knotter',q:'Twine breaks at the knotter',c:[
+ ['Twine holder too tight','Too much grip snaps the twine. Back the holder spring off slightly.'],
+ ['Sharp edges or burrs','Feel the billhook, twine disc, twine finger and knife arm for burrs and dress them smooth.'],
+ ['Wrong or weak twine','Use twine rated for your bale density. Cheap or old twine breaks under tension.'],
+ ['Bale too dense','Very tight bales overload the twine. Ease off bale chamber tension.']]},
+{k:'square',s:'Needles',q:'Twine frayed or cut at the needle',c:[
+ ['Worn needle eye roller','A flat or seized roller saws the twine. Replace the roller and check the needle eye for grooves.'],
+ ['Twine tension too high at the box','Ease off the twine box tensioners and check twine runs freely through every guide.'],
+ ['Twine routed wrong','Re-thread following the decal on the twine box. A wrap around the wrong guide adds drag.']]},
+{k:'square',s:'Needles',q:'Needles hit the plunger or bend',c:[
+ ['Needle timing to the plunger is off','This is serious. The needles must enter the chamber only when the plunger is safely back. Re-time per the manual before running again.'],
+ ['Needle brake or shear bolt problem','A worn needle brake lets the needles drift. Check it and the needle shear bolt.'],
+ ['Bent needle frame','After a hit, check needles for straightness and alignment with the plunger slots.']],
+ n:'Never run the baler with needle timing in doubt. A needle strike can wreck the needles, plunger and knotter in one revolution.'},
+{k:'square',s:'Tying trip',q:'No tie at all, bales come out loose or untied',c:[
+ ['Star (metering) wheel not turning','The star wheel must ride in the hay and turn as the bale grows. Check that it is not bent, seized, or riding above the hay.'],
+ ['Trip arm or trip dog not releasing','Check the trip arm, dog and its spring. Clean and free it up.'],
+ ['Knotter clutch not engaging','Check the tying clutch dog and its roller for wear.'],
+ ['Out of twine or twine broken before the needles','Check the twine box first. It is the fastest thing to rule out.']]},
+{k:'square',s:'Drive',q:'Flywheel shear bolt keeps breaking',c:[
+ ['Overfeeding the plunger','Slugs of heavy or wet hay overload it. Slow down or make windrows more even.'],
+ ['Plunger knife or stationary knife dull or out of clearance','A dull cut overloads the plunger. Sharpen and set clearance to spec.'],
+ ['Needle or plunger timing','A timing problem breaks shear bolts before it breaks needles. Check timing.'],
+ ['Wrong bolt grade','Use the shear bolt grade the manual calls for. A harder bolt moves the break into the gearbox.']],
+ n:'Never substitute a harder bolt for a shear bolt.'},
+{k:'square',s:'Drive',q:'Slip clutch slipping or not slipping',c:[
+ ['Rusted friction plates after storage','Burn in the plates: loosen the springs, run briefly to clean the faces, then reset spring length.'],
+ ['Spring length set wrong','Set spring length to spec. Too loose slips under normal load; too tight protects nothing.'],
+ ['Worn friction discs','Replace discs that are glazed, oil soaked or worn thin.']]},
+{k:'square',s:'Bale shape',q:'Banana (curved) bales',c:[
+ ['Uneven feeding across the chamber','More hay on one side makes that side longer. Drive to feed evenly and weave on narrow windrows.'],
+ ['Windrow too narrow','Rake wider windrows matched to the pickup width.'],
+ ['Feeder or packer adjustment','Check feeder fork / packer timing and that the feeder is reaching the far side of the chamber.']]},
+{k:'square',s:'Bale shape',q:'Bales too loose or too tight',c:[
+ ['Bale chamber tension','Adjust the tension cranks or springs (hydraulic tension on newer models). Small changes make a big difference.'],
+ ['Hay moisture changed','Dry, brittle hay needs more tension; tougher hay needs less. Adjust as the day goes on.'],
+ ['Chamber wedges or hay dogs','Worn hay dogs let the bale spring back. Check they snap back freely.']]},
+{k:'square',s:'Bale shape',q:'Bales different lengths',c:[
+ ['Star wheel slipping or worn','A worn star wheel skips. Replace if points are worn.'],
+ ['Bale length adjustment moving','Check the length adjuster on the trip arm is tight.'],
+ ['Uneven feeding','Light flakes and heavy flakes change how far the star wheel turns.']]},
+{k:'square',s:'Pickup and feed',q:'Pickup leaving hay or plugging',c:[
+ ['Pickup tines too high or broken','Set tine height just above the ground and replace broken tines.'],
+ ['Pickup slip clutch slipping','See the slip clutch entry; reset springs.'],
+ ['Driving too fast or windrow too heavy','Slow down and keep a steady feed.'],
+ ['Feeder or auger plugged','Clear it with everything shut down. Look for wrapped twine or a stuck foreign object.']]},
+{k:'square',s:'Plunger',q:'Ragged cut, flakes not sheared cleanly',c:[
+ ['Dull plunger knife','Sharpen or replace the plunger knife.'],
+ ['Stationary knife worn or loose','Check the stationary knife and set knife clearance to spec.'],
+ ['Plunger rollers or guides worn','Worn plunger rollers let the plunger drift away from the knife.']]},
+{k:'round',s:'Belts',q:'Bale will not start (no core)',c:[
+ ['Windrow too small or crop too dry and short','Rake heavier windrows. Short, dry crop is slow to roll.'],
+ ['Belts slipping on the drive roll','Check belt tension and look for a worn or glazed drive roll.'],
+ ['Starter roll or stripper roll problems','Clean buildup off the starter and stripper rolls and check scrapers.'],
+ ['Ground speed too slow at the start','Give it enough feed to start a core, then settle into normal speed.']]},
+{k:'round',s:'Belts',q:'Belts walking off, tracking badly, or tearing',c:[
+ ['Bad lacing or splice','Inspect each belt lacing. Re-lace or replace worn lacing before it tears the belt.'],
+ ['Rolls out of line or bearing failing','A worn roll bearing lets the roll skew. Spin each roll by hand and listen.'],
+ ['Crop and dirt built up on rolls','Buildup crowns the roll unevenly. Clean the rolls.'],
+ ['Belts different lengths','Uneven stretch makes belts track differently. Replace as a set if badly mismatched.']]},
+{k:'round',s:'Density',q:'Soft bales or soft core',c:[
+ ['Density setting too low','Raise the density setting (hydraulic or spring, by model).'],
+ ['Density cylinders or springs weak','Check the cylinders for leaks and the relief setting.'],
+ ['Driving too fast','Slow down so each layer gets packed.'],
+ ['Crop too dry and fluffy','Bale a little tougher if conditions allow.']]},
+{k:'round',s:'Bale shape',q:'Barrel, cone or hourglass shaped bales',c:[
+ ['Uneven feeding across the pickup','Barrel: too much in the middle. Hourglass: too much on the ends. Weave the windrow to feed edge to edge.'],
+ ['Windrow width wrong','Rake windrows close to the chamber width.'],
+ ['Cone: one side heavier','Feed more on the small side of the cone.']],
+ n:'Watch the bale shape indicator (if fitted) and correct steering before the bale is half full.'},
+{k:'round',s:'Twine wrap',q:'Twine wrap will not start or misses',c:[
+ ['Twine not reaching the bale','Check twine tension and routing, and that the twine end hangs past the tube.'],
+ ['Twine arm or actuator not cycling','On electric tie, check the actuator, fuse and connections. On manual tie, check the cable and linkage.'],
+ ['Twine catching on guides','Look for a burr or broken guide eyelet.']]},
+{k:'round',s:'Twine wrap',q:'Twine will not cut at the end of the wrap',c:[
+ ['Dull twine knife','Sharpen or replace it.'],
+ ['Twine arm not reaching the knife','Adjust arm travel so it fully swings into the knife.'],
+ ['Knife spring weak','Check the knife spring.']]},
+{k:'round',s:'Net wrap',q:'Net wrap will not start or feeds badly',c:[
+ ['Net not reaching the bale','Check the duckbill or feed rolls and the net routing.'],
+ ['Net brake too tight','Ease net brake tension.'],
+ ['Wrong net roll or net loaded backward','Check the roll direction against the decal.'],
+ ['Feed roll covered in crop or residue','Clean the rubber feed roll.']]},
+{k:'round',s:'Net wrap',q:'Net breaks, wraps short, or bales unravel',c:[
+ ['Net brake too tight','Breaks: back the brake off.'],
+ ['Net brake too loose','Loose, poorly spread net: tighten the brake so the net stretches edge to edge.'],
+ ['Too few wraps','Increase the number of wraps in the monitor or wrap setting.'],
+ ['Dull net knife','Ragged cut lets the tail unravel.']]},
+{k:'round',s:'Gate and hydraulics',q:'Tailgate will not open or close, or shows open',c:[
+ ['Tractor hydraulic hookup','Check couplers are fully seated and the remote is working.'],
+ ['Gate latch or gate switch out of adjustment','If the monitor says open when it is closed, adjust the gate sensor or latch.'],
+ ['Gate cylinder or lock valve','Check for leaks and a sticking lock valve.']],
+ n:'Never work under a raised tailgate without the gate lock valve closed or the gate blocked.'},
+{k:'round',s:'Pickup and feed',q:'Pickup plugging or crop wrapping rolls',c:[
+ ['Driving too fast for the crop','Slow down in heavy windrows.'],
+ ['Windguard or roller set too low','Adjust it to the windrow.'],
+ ['Scrapers worn','Worn roll scrapers let crop wrap. Replace them.'],
+ ['Rotor or CropCutter plugged','Use the drop floor (if fitted) to clear it. Otherwise shut down and clear by hand.']]},
+{k:'round',s:'Electrical',q:'Monitor errors or sensors acting up',c:[
+ ['Low or dirty power from the tractor','Check the power plug, battery voltage and ground.'],
+ ['Sensor gap or dirty sensor','Clean and check sensor gaps on gate, bale size and twine/net sensors.'],
+ ['Damaged harness or connector','Check where the harness flexes near the gate and tongue.']]},
+{k:'round',s:'Drive',q:'Chains jumping, bearings hot, or shear bolt breaking',c:[
+ ['Chain tension or worn sprockets','Set chain tension and replace hooked sprockets with the chain.'],
+ ['Lack of grease or oil','Grease every bearing on schedule and check the chain oiler.'],
+ ['Plug or foreign object','A slug of wet crop or a rock overloads the drive. Shut down and clear it.'],
+ ['Wrong shear bolt grade','Use only the grade the manual calls for.']]},
+{k:'round',s:'Belts',q:'Older chain-type balers (846, 849, 851, 852): apron problems',c:[
+ ['Apron chain tension','Set both apron chains evenly. Uneven tension racks the slats.'],
+ ['Broken or bent slats','Replace broken slats before they tear the chain.'],
+ ['Worn apron sprockets','Hooked sprockets let the chain climb. Replace with the chain.']]}
+];
+const SYS={square:['All','Knotter','Needles','Tying trip','Drive','Plunger','Bale shape','Pickup and feed'],round:['All','Belts','Density','Bale shape','Twine wrap','Net wrap','Gate and hydraulics','Pickup and feed','Electrical','Drive']};
+let kind='square',sys='All';
+const chips=$('#chips'),list=$('#fixlist'),fq=$('#fq');
+function shown(){const t=fq.value.trim().toLowerCase();return FIX.filter(f=>f.k===kind&&(sys==='All'||f.s===sys)&&(!t||(f.q+' '+f.s+' '+f.c.flat().join(' ')).toLowerCase().includes(t)))}
+function renderChips(){chips.innerHTML=SYS[kind].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sys}">${esc(s)}</button>`).join('')}
+function renderFix(){
+  const a=shown();
+  $('#fcount').textContent=a.length?`${a.length} problem${a.length>1?'s':''}. Tap one for causes, most likely first.`:'';
+  list.innerHTML=a.length?a.map(f=>`<details class="card"><summary><span class="sym">${esc(f.q)}</span><span class="tag">${esc(f.s)}</span></summary><ol>${f.c.map(([h,d])=>`<li><b>${esc(h)}</b>${esc(d)}</li>`).join('')}</ol>${f.n?`<p class="note">${esc(f.n)}</p>`:''}<div class="act"><button type="button" class="btn" data-ask="${FIX.indexOf(f)}">Still stuck? Ask about this</button></div></details>`).join(''):'<p class="empty">Nothing matches. Try another word.</p>';
+}
+document.querySelectorAll('.kind button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;sys='All';document.querySelectorAll('.kind button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChips();renderFix()}));
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sys=b.dataset.s;renderChips();renderFix()});
+fq.addEventListener('input',renderFix);
+list.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;const f=FIX[+b.dataset.ask];$('#aq').value=`${f.q}. I've checked: `;location.hash='ask';setTimeout(()=>{const t=$('#aq');if(!$('#askon').classList.contains('hide')){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},50)});
+
+/* ---------- Parts book ---------- */
+const CT='https://crop.clintontractor.net/equipment/';
+const S={
+ ct311:['Dealer catalog, 311',CT+'new-holland-311/parts-diagrams/0AE9CBC3-B8BF-E111-9FCE-005056875BD6'],
+ ct310:['Dealer catalog, 310',CT+'new-holland-310/parts-diagrams/033-initial-stocking-list-isl'],
+ ct273n:['Dealer catalog, 273 needles',CT+'new-holland-273/parts-diagrams/011-needle-yoke-rod-link'],
+ ct273p:['Dealer catalog, 273 pickup',CT+'new-holland-273/parts-diagrams/006-pickup'],
+ ct269p:['Dealer catalog, 269 pickup',CT+'new-holland-269/parts-diagrams/015-pickup-standard'],
+ ct273f:['Dealer catalog, 273 feeder',CT+'new-holland-273/parts-diagrams/008-finger-feed'],
+ ct276:['Dealer catalog, 276 knotter',CT+'new-holland-276/parts-diagrams/006-twine-knotter'],
+ ct280:['Dealer catalog, 280 knotter',CT+'new-holland-280/parts-diagrams/012-twine-knotter'],
+ ct283:['Dealer catalog, 283 knotter',CT+'new-holland-283/parts-diagrams/007-knotter-shaft'],
+ ct570:['Dealer catalog, 570 knotter',CT+'new-holland-570/parts-diagrams/041-knotter-twine-565-570'],
+ ct570m:['Dealer catalog, 570 metering wheel',CT+'new-holland-570/parts-diagrams/051-2-metering-wheel-europe-r-o-w'],
+ ct580:['Dealer catalog, 580',CT+'new-holland-580/parts-diagrams/E07D63C0-B8BF-E111-9FCE-005056875BD6'],
+ ctbc:['Dealer catalog, BC5060',CT+'new-holland-bc5060/parts-diagrams/00-100-01-01-initial-stocking-list-bc5060'],
+ cth265:['Dealer catalog, Hayliner 265',CT+'new-holland-hayliner-265-twine/parts-diagrams/68-110-af-020-knotter-clutch-assy-twine-standard'],
+ ct780a:['Dealer catalog, BR780A',CT+'new-holland-br780a/parts-diagrams/D6FB9AD3-B8BF-E111-9FCE-005056875BD6'],
+ ct780:['Dealer catalog, BR780',CT+'new-holland-br780/parts-diagrams/C1490FBF-B8BF-E111-9FCE-005056875BD6'],
+ ct770:['Dealer catalog, BR770',CT+'new-holland-br770/parts-diagrams/14-53-follower-roll-backwrap-roller-scraper-60d409'],
+ ct7090:['Dealer catalog, BR7090',CT+'new-holland-br7090/parts-diagrams/14-46-tailgate-rolls'],
+ ct650:['Dealer catalog, 650',CT+'new-holland-650-nh-round/parts-diagrams/004-tailgate-conveyor'],
+ ctpb:['Dealer catalog, Roll-Belt 450/460 pickup',CT+'new-holland-pro-belt-450-rotor-feeder/parts-diagrams/60-223-bd-031-pick-up-assy-standard-2m'],
+ ct460:['Dealer catalog, Roll-Belt 460',CT+'new-holland-roll-belt-460/parts-diagrams/88-100-62-03-dia-kit-declutch-48138822'],
+ ct688:['Dealer catalog, 688',CT+'new-holland-688/parts-diagrams/022-bale-size-tailgate-indicator'],
+ nhr412:['New Holland dealer listing','https://newhollandrochester.com/?p=45722'],
+ nhr583:['New Holland dealer listing','https://www.newhollandrochester.com/shop/86641583/'],
+ nhr717:['New Holland dealer listing','https://www.newhollandrochester.com/shop/717013/'],
+ nhr28211:['New Holland dealer listing','https://www.newhollandrochester.com/shop/28211/'],
+ qfsn:['Quality Farm Supply','https://www.qualityfarmsupply.com/products/new-holland-baler-needle-38762-851461'],
+ qfsk:['Quality Farm Supply','https://www.qualityfarmsupply.com/products/knife-arm'],
+ wc:['Walnut Creek Mfg. listing','https://m.fastline.com/misc/part-detail/misc-sn-wc5018-for-new-holand-new-holland/93e30abe-1ed0-41fd-a38d-ce6f0ecc61db'],
+ rap:['Reliable Aftermarket Parts','https://www.reliableaftermarketparts.co.uk/products/fits-new-holland-knife-arm-67-68-69-268-269-310-and-super-square-baler-new'],
+ fpb:['FridayParts','https://www.fridayparts.com/bill-hook-796734-for-ford-new-holland-baler-320-326-420-426-505-515-565-568-570-575-bb900-bc5050-bc5060-bc5070-bc5080'],
+ fppb:['FridayParts','https://www.fridayparts.com/plunger-roller-bearing-688282-for-new-holland-baler-bb900-bb9060r-bb9060p-bb940ar-bb940r-bb940s'],
+ fpcf:['FridayParts','https://www.fridayparts.com/cam-follower-40714nh-for-new-holland-square-baler-65-68-166-178-268-269-270-271-272-273-275-276-277-278-280-281-282-283-316'],
+ tbn273:['TractorByNet forum','https://www.tractorbynet.com/forums/threads/new-holland-273-square-bailer.144638/latest'],
+ tbn276:['TractorByNet forum','https://tractorbynet.com/forums/threads/nh-276-baler-question.477378/latest'],
+ eb39716:['eBay listing','https://www.ebay.com/itm/266972071925'],
+ ccw:['Cottage Craft Works','https://cottagecraftworks.com/nh-vintage-square-baler-plunger-bale-parts'],
+ psu:['2003 dealer ad (Lancaster Farming)','https://panewsarchive.psu.edu/lccn/sn78001178/2003-11-29/ed-1/seq-186.pdf'],
+ koo:['Kooima Ag','https://www.kooimaag.com/products/baler-knife-316-326'],
+ zpt:['Zoro','https://www.zoro.com/aftermarket-pickup-teeth-fits-new-holland-baler-271-272-273-276-311-127566/i/G508379186/'],
+ zbelt:['Zoro (aftermarket belt)','https://zoro.com/aftermarket-baler-upper-belt-fits-new-holland-br750-br7070-br780a-br7090-br780-fits-case-ih-bhb40-0046/i/G508339586'],
+ wm:['Walmart (aftermarket belts)','https://www.walmart.com/ip/883638563'],
+ pao267:['Partao','https://partao.com/new-holland-267363-touwhouderschijf-nh575.html'],
+ pao644:['Partao','https://partao.com/new-holland-86517364-slipplaat-644.html'],
+ agp:['Progressive Forage, mechanic article','https://agproud.com/forage-production/equipment/mechanics-corner-help-your-baler-tie-the-knot'],
+ bon:['Bonanza listing','https://www.bonanza.com/items/like/1800801220']
+};
+const OLD=['268','269','270','271','272','273','275','276','277','278','310','311','315','316','320','326'];
+const MID=['565','568','570','575','580'];
+const BC=['BC5050','BC5060','BC5070','BC5080'];
+const PB=[
+ {c:'Knotter',n:'Twine needle',p:'851461',o:'38762, 80851461, 566796',f:OLD,ok:1,s:['ct273n','ct310','qfsn']},
+ {c:'Knotter',n:'Twine needle',p:'86641542',o:'9618196, 89618196',f:['565','568','570','575','BC5050','BC5060','BC5070'],ok:1,s:['ctbc','wc']},
+ {c:'Knotter',n:'Twine needle',p:'86641563',f:['580','585','BC5080'],ok:1,s:['ct580']},
+ {c:'Knotter',n:'Knife arm (with knife)',p:'86977418',o:'603728, 225937, 179142, 709320',f:[...OLD,'280','281','282','283','285','286',...MID,...BC],ok:1,s:['ct311','rap','qfsk']},
+ {c:'Knotter',n:'Billhook',p:'51651616',o:'796734, 717013, 284574, 781181, 145443F',f:['273','311','316','320','326',...MID,...BC],ok:1,s:['ct311','fpb','nhr717'],t:'Older numbers like 717013 now come as this one.'},
+ {c:'Knotter',n:'Billhook',p:'708337',f:['283'],ok:1,s:['ct283'],t:'Listed on the 283 knotter shaft page; dealer shows it fits 24 models.'},
+ {c:'Knotter',n:'Billhook tongue kit',p:'796738',f:['311'],ok:1,s:['ct311']},
+ {c:'Knotter',n:'Billhook pinion',p:'86578202',f:['283','311'],ok:1,s:['ct283','ct311'],t:'Dealer shows it fits about 50 models.'},
+ {c:'Knotter',n:'Knotter cam service kit',p:'645744',f:['276','277','280','283'],ok:1,s:['ct276','ct280','ct283'],t:'Dealer shows it fits about 50 models.'},
+ {c:'Knotter',n:'Twine finger return spring',p:'143224',f:['276','280'],ok:1,s:['ct280','tbn276'],t:'Only one spring is used per twine finger.'},
+ {c:'Knotter',n:'Knotter shear bolt',p:'86578266',f:['273','BC5060'],ok:1,s:['ctbc','tbn273'],t:'Dealer shows it fits 113 models. Buy genuine; soft generic bolts break early.'},
+ {c:'Knotter',n:'Billhook pinion shim',p:'773427',f:[],ok:0,s:['agp'],t:'A knotter mechanic uses it under the billhook pinion; check fit for your model.'},
+ {c:'Knotter',n:'Knife arm shim, .025 in',p:'195903',f:['286','310','311','315','316','320','565','568','570','575'],ok:0,s:['bon']},
+ {c:'Knotter',n:'Twine disc',p:'267363',f:[...MID,'BC5060','BC5070','BC5080'],ok:0,s:['pao267']},
+ {c:'Knotter',n:'Knotter clutch',p:'86977192',f:['565','570','575','BC5060','BC5070','Hayliner 265'],ok:1,s:['ct570','cth265']},
+ {c:'Knotter',n:'Knotter cam',p:'86977194',f:['565','568','570','575','BC5050','BC5060','BC5070'],ok:1,s:['ct570']},
+ {c:'Tying trip',n:'Trip arm',p:'84129325',f:['565','570','575','BC5060'],ok:1,s:['ct570m']},
+ {c:'Drive',n:'Flywheel shear bolt',p:'39716',f:['268','269','270','271','272','273'],ok:1,s:['tbn273','eb39716'],t:'Grade 5. Never use a harder bolt.'},
+ {c:'Drive',n:'Shear bolt, M10 × 62 mm',p:'9806603',f:[...MID,'BC5060','BC5070','BC5080'],ok:1,s:['ct580']},
+ {c:'Drive',n:'Clutch disc',p:'28211',f:['311','316','326','565','570','575'],ok:0,s:['nhr28211'],t:'Dealer lists it for these models; confirm which clutch it goes in.'},
+ {c:'Plunger',n:'Plunger knife',p:'9607733',f:['310','311','320'],ok:1,s:['ct311','psu']},
+ {c:'Plunger',n:'Plunger knife',p:'625972',f:['316','326','565','568','570','575'],ok:1,s:['koo','psu']},
+ {c:'Plunger',n:'Plunger roller bearing',p:'51641996',o:'688282, 44457, 252164',f:['268','269','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326',...MID,...BC],ok:1,s:['ct311','fppb']},
+ {c:'Bale chamber',n:'Hay dog spring (torsion)',p:'86505745',o:'32124',f:['268','270','273','275','276','278','310','311','315','316'],ok:1,s:['ct311','ccw']},
+ {c:'Bale chamber',n:'Hay dog',p:'86640942',f:['311',...BC],ok:1,s:['ct311','ctbc']},
+ {c:'Pickup and feed',n:'Cam follower (pickup and feeder)',p:'40714',f:[...OLD,'280','281','282','283','285','286',...MID,...BC],ok:1,s:['ct311','fpcf']},
+ {c:'Pickup and feed',n:'Pickup tooth',p:'127566',f:['271','272','273','276','311'],ok:1,s:['ct311','zpt'],t:'The 311 catalog also lists a newer tooth, 87394243.'},
+ {c:'Pickup and feed',n:'Pickup drive chain, 67 links',p:'66241',f:['268','269','272','273','275','276','310','311','326'],ok:1,s:['ct273p','ct269p']},
+ {c:'Pickup and feed',n:'Feeder fingers',p:'165031 / 165032',f:['268','269','272','273','275','310'],ok:1,s:['ct273f','ct310'],t:'Also 165029 (273, 275, 310) and 165030 on the same feeder.'},
+ {c:'Belts',n:'Main belt, 7 × 420 in',p:'86642412',o:'86641583, 86556992',f:['650','660','BR7060','BR7070','BR7090','BR740A','BR750','BR750A','BR780','BR780A'],ok:1,s:['ct780a','nhr412','nhr583'],t:'Belts per baler, from a seller listing: BR750 takes 6; BR780, BR780A, BR7070 and BR7090 take 8.'},
+ {c:'Belts',n:'Upper belt',p:'9843314',f:['640','644','648','678','BR740','BR770','BR7060','BR7080'],ok:0,s:['wm'],t:'Aftermarket listing: BR740 and BR7060 take 6, BR770 takes 8. Check belt length before ordering.'},
+ {c:'Belts',n:'Upper belt',p:'86639068',f:['630','634','638','BR730','BR7050'],ok:0,s:['wm']},
+ {c:'Belts',n:'Belt, 5 × 60 in',p:'9848759',f:['660','664','678','688','BR770','BR770A','BR780','BR780A'],ok:1,s:['ct770']},
+ {c:'Belts',n:'Belt, 7 × 72 in',p:'9845528',f:['5850','644','648','658','BR740','BR750','BR780'],ok:1,s:['ct780']},
+ {c:'Belts',n:'Roll scraper blade',p:'86636769',f:['BR7080','BR7090','BR770','BR770A','BR780','BR780A','Roll-Belt 550','Roll-Belt 560'],ok:1,s:['ct7090']},
+ {c:'Belts',n:'Scraper blade',p:'9845575',f:['650'],ok:1,s:['ct650'],t:'Dealer shows it fits 25 models.'},
+ {c:'Pickup and feed',n:'Pickup band (guard)',p:'86643380',f:['BR7060','BR7070','BR7090','BR740','BR740A','BR750','BR750A','BR780','BR780A'],ok:1,s:['ct780']},
+ {c:'Pickup and feed',n:'Pickup band (guard)',p:'84329281',f:['Roll-Belt 450','Roll-Belt 460'],ok:1,s:['ctpb']},
+ {c:'Pickup and feed',n:'Pickup tooth (newer number)',p:'87394243',f:['BR780A','311'],ok:0,s:['ct780a','ct311'],t:'Shown as the newer number for the pickup finger on these catalogs.'},
+ {c:'Drive',n:'Slip clutch',p:'87028608',f:['BR7070','BR7090','BR740A','BR750A','BR780A','Roll-Belt 450','Roll-Belt 460','Roll-Belt 560'],ok:1,s:['ct460']},
+ {c:'Drive',n:'Slip clutch friction plate',p:'86517364',f:['BR740','BR750','BR770','BR780'],ok:0,s:['pao644'],t:'Seller says BR series; confirm which model.'},
+ {c:'Electrical',n:'Bale size indicator rope',p:'9828314',f:['650','654','658','660','664','688'],ok:1,s:['ct688']}
+];
+const MODELS=['268','269','270','271','272','273','275','276','277','278','280','281','282','283','285','286','310','311','315','316','320','326','565','568','570','575','580','585','BC5050','BC5060','BC5070','BC5080','Hayliner 265','Hayliner 275','Hayliner 275 PLUS','845','846','849','850','851','852','630','634','638','640','644','648','650','654','658','660','664','678','688','5850','BR730','BR740','BR740A','BR750','BR750A','BR770','BR770A','BR780','BR780A','BR7050','BR7060','BR7070','BR7080','BR7090','Roll-Belt 450','Roll-Belt 460','Roll-Belt 550','Roll-Belt 560'];
+const isSq=m=>/^(2|3|5[0-9]{2}$|BC|Hayliner)/.test(m)&&!/^5850$/.test(m);
+$('#modellist').innerHTML=MODELS.map(m=>`<option value="${esc(m)}">`).join('');
+$('#bm').innerHTML='<option value="">All models</option><optgroup label="Small square">'+MODELS.filter(isSq).map(m=>`<option>${esc(m)}</option>`).join('')+'</optgroup><optgroup label="Round">'+MODELS.filter(m=>!isSq(m)).map(m=>`<option>${esc(m)}</option>`).join('')+'</optgroup>';
+function renderBook(){
+  const m=$('#bm').value,t=$('#bq').value.trim().toLowerCase();
+  const a=PB.filter(x=>(!m||x.f.includes(m))&&(!t||[x.n,x.p,x.o,x.c,x.f.join(' '),x.t].join(' ').toLowerCase().includes(t)));
+  $('#bcount').textContent=a.length?`${a.length} part${a.length>1?'s':''}${m?' for the '+m:''}.`:'';
+  $('#pblist').innerHTML=a.length?a.map(x=>{const i=PB.indexOf(x);return `<div class="pb"><div class="pbh"><h3>${esc(x.n)}</h3><span class="badge ${x.ok?'ok':'warn'}">${x.ok?'Confirmed':'Check first'}</span></div><div class="pn">${esc(x.p)}</div>${x.o?`<div class="meta">Older numbers: ${esc(x.o)}</div>`:''}<div class="meta">${x.f.length?'Fits: '+esc(x.f.join(', ')):'Fits: not confirmed for a model'}</div>${x.t?`<p style="margin:6px 0 0">${esc(x.t)}</p>`:''}<div class="row"><button type="button" class="btn" data-bcp="${i}">Copy number</button><button type="button" class="btn" data-bsave="${i}">Save to my parts</button></div><div class="src">Source: ${x.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</div></div>`}).join(''):`<p class="empty">${m?`Nothing gathered yet for the ${esc(m)}. Use the dealer diagrams under Diagrams, then save what you find under My parts.`:'Nothing matches that search.'}</p>`;
+}
+$('#bm').addEventListener('change',renderBook);$('#bq').addEventListener('input',renderBook);
+async function copyText(b,txt,label){try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Press and hold the number to copy'}setTimeout(()=>{b.textContent=label},2000)}
+$('#pblist').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.bcp){copyText(b,PB[+b.dataset.bcp].p,'Copy number');return}
+  if(b.dataset.bsave){const x=PB[+b.dataset.bsave];resetForm();fld('name').value=x.n;fld('num').value=x.p;fld('model').value=$('#bm').value||'';
+    const cat={Knotter:'Knotter','Tying trip':'Knotter',Drive:'Shear bolts and clutch',Plunger:'Plunger','Bale chamber':'Other','Pickup and feed':'Pickup',Belts:'Belts and rolls',Electrical:'Electrical'}[x.c]||'Other';fld('cat').value=cat;
+    fld('src').value='';fld('note').value=x.ok?'':'Check this number before ordering.';$('#addbox').open=true;$('#addbox').scrollIntoView({block:'start'});fld('num').focus()}
+});
+
+/* ---------- Diagram links and manuals ---------- */
+const DL=[['268','Feeder (below s/n 12777)','new-holland-268-nh-square-below-s-n-12777/parts-diagrams/014-finger-feed'],['269','Plunger','new-holland-269/parts-diagrams/003-plunger'],['273','Needles','new-holland-273/parts-diagrams/011-needle-yoke-rod-link'],['275','Feeder','new-holland-275/parts-diagrams/017-finger-feed'],['276','Twine knotter','new-holland-276/parts-diagrams/006-twine-knotter'],['277','Twine knotter','new-holland-277/parts-diagrams/013-twine-knotter'],['280','Twine knotter','new-holland-280/parts-diagrams/011-twine-knotter'],['283','Knotter shaft','new-holland-283/parts-diagrams/007-knotter-shaft'],['285','Knotter frame','new-holland-285/parts-diagrams/015-twine-knotter-frame'],['310','Stocking list','new-holland-310/parts-diagrams/033-initial-stocking-list-isl'],['311','Stocking list','new-holland-311/parts-diagrams/0AE9CBC3-B8BF-E111-9FCE-005056875BD6'],['326','Knotter shaft','new-holland-326/parts-diagrams/023-twine-knotter-shaft'],['565','Twine knotter','new-holland-565-small-rectangular/parts-diagrams/37-01-knotter-twine'],['568','Knotter','new-holland-568/parts-diagrams/024-knotter'],['570','Twine knotter','new-holland-570/parts-diagrams/041-knotter-twine-565-570'],['580','Stocking list','new-holland-580/parts-diagrams/E07D63C0-B8BF-E111-9FCE-005056875BD6'],['BC5050','Twine knotter','new-holland-bc5050/parts-diagrams/68-180-01-twine-knotter'],['BC5060','Stocking list','new-holland-bc5060/parts-diagrams/00-100-01-01-initial-stocking-list-bc5060'],['Hayliner 265','Knotter clutch','new-holland-hayliner-265-twine/parts-diagrams/68-110-af-020-knotter-clutch-assy-twine-standard'],
+ ['640','Net wrap','new-holland-640-nh-round-1992/parts-diagrams/028-net-wrap'],['650','Pickup','new-holland-650-nh-round/parts-diagrams/007-pick-up-standard'],['654','Drive','new-holland-654/parts-diagrams/003-drive-dd85bc'],['658','Tailgate belts','new-holland-658/parts-diagrams/028-tailgate-belts-conveyor-f94cc5'],['660','Main frame','new-holland-660-nh-round/parts-diagrams/697F1CCB-B8BF-E111-9FCE-005056875BD6'],['678','Declutch kit','new-holland-678/parts-diagrams/050-declutch-kit'],['688','Bale size indicator','new-holland-688/parts-diagrams/022-bale-size-tailgate-indicator'],['BR740','Twine arm','new-holland-br740/parts-diagrams/15-19-twine-arm-pivot-france-prior-to-p-i-n-64680'],['BR740A','Net brake','new-holland-br740a/parts-diagrams/15-79-net-brake'],['BR770','Twine knife','new-holland-br770/parts-diagrams/15-13-twine-knife'],['BR780','Belt tension','new-holland-br780/parts-diagrams/14-33-belt-tension'],['BR780A','Main frame rolls','new-holland-br780a/parts-diagrams/14-10-main-frame-rolls'],['BR7090','Tailgate rolls','new-holland-br7090/parts-diagrams/14-46-tailgate-rolls'],['Roll-Belt 450','All sections','new-holland-roll-belt-450-utility-plus-round'],['Roll-Belt 460','Pickup','new-holland-roll-belt-460/parts-diagrams/60-220-bd-14-var-726989'],['Roll-Belt 550','All sections','new-holland-roll-belt-550'],['Roll-Belt 560','Main frame rolls','new-holland-roll-belt-560-round-variable-chamber/parts-diagrams/62-140-ac-02-main-frame-rolls-standard-pick-up']];
+$('#dlinks').innerHTML=DL.map(([m,s,u])=>`<a href="${CT+u}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>${esc(s)}</span></a>`).join('');
+const BOOKS=[['Knotter service manual, 273 through 575','Covers the knotters on 273, 275–278, 282–286, 310–326, 420–430, 565, 570, 575. Code 40331007.','https://farmmanualsfast.com/new-holland-baler-knotters-service-manual.html'],['273 parts catalog','Exploded views and part numbers for every 273. Code 87039037.','https://farmmanualsfast.com/products/new-holland-273-baler-parts-catalog'],['273 operator\'s manual','Adjustments, knotter timing and troubleshooting chart.','https://farmmanualsfast.com/products/new-holland-273-hayliner-operators-manual'],['316 parts catalog','Printed book, code 87030304.','https://www.ebay.com/itm/326420432854'],['BR740, BR750, BR770, BR780 service manual','Round baler repair manual, code 87352303.','https://www.emanualonline.com/agriculture/other-agricultural-equipment/balers/new-holland/br-series/br750/new-holland-br740-br750-service-manual-emo-509460']];
+$('#books').innerHTML=BOOKS.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a><div class="meta">${esc(d)}</div></li>`).join('');
+
+/* ---------- Models ---------- */
+const SQ=[['270',1961,1963],['271',1961,1964],['280',1961,1964],['268',1963,1968],['269',1964,1968],['272',1964,1968],['281',1964,1966],['275',1966,1971],['282',1966,1972],['285',1967,1972],['277',1968,1972],['273',1968,1977],['276',1971,1976],['283',1972,1977],['286',1972,1977],['320',1975,1984],['315',1976,1982],['311',1981,1988],['316',1982,1989]];
+const Y0=1960,Y1=1990,pc=y=>((y-Y0)/(Y1-Y0)*100).toFixed(1);
+$('#sqtl').innerHTML=SQ.map(([m,a,b])=>`<div class="r"><b>${m}</b><div class="bar"><span style="left:${pc(a)}%;width:${(pc(b)-pc(a)).toFixed(1)}%"></span><i style="left:${Math.min(+pc(b)+1.5,80)}%">${a}–${String(b).slice(2)}</i></div></div>`).join('');
+$('#sqlater').innerHTML=[['Later','565, 570, 575, 580, then the BC5000 series (BC5060, BC5070, BC5080)'],['2022','Hayliner name returns: Hayliner 265, 275 and 275 PLUS']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
+$('#rdsteps').innerHTML=[['1974','Model 850, the first New Holland round baler (chain type, 5×6 bale)'],['1976','Model 845, 4×5 bale'],['1978','Models 846 and 851 (chain)'],['1979','Model 852 (chain)'],['1982','Model 849 (chain)'],['1989','Model 630, the first Roll-Belt (belt type)'],['1991','Models 650 and 660 Roll-Belt'],['1992','Model 640 Silage Special'],['1995','Model 664 Silage Special with Bale-Slice'],['2002','BR700 series: BR740, BR750, BR770, BR780'],['2007','BR7000 series: BR7060, BR7070, BR7090'],['2013','Roll-Belt series replaces the BR7000; today the Roll-Belt 450 Utility PLUS and 560']].map(([y,t])=>`<li><span>${y}</span><div>${t}</div></li>`).join('');
+
+/* ---------- Views ---------- */
+const VIEWS=['fix','parts','diagrams','models','ask'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'fix';
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',()=>{route();scrollTo({top:Math.min(scrollY,document.querySelector('nav').offsetTop)})});
+
+/* ---------- My parts ---------- */
+const CATS=['Knotter','Needles','Plunger','Pickup','Feeder','Belts and rolls','Twine / net wrap','Chains and sprockets','Bearings','Shear bolts and clutch','Hydraulics','Electrical','Tires and hubs','Other'];
+$('#pcat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+const F=['name','num','model','cat','price','src','note'];
+const fld=k=>$('#p'+k);
+let parts=[],db=null,editing=null,busy=false,lastDel=null,tt=0;
+const LK='baler-guide-parts';
+function readLocal(){try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch{return[]}}
+function writeLocal(){if(db)return;try{localStorage.setItem(LK,JSON.stringify(parts))}catch{}}
+parts=readLocal();
+const pstat=$('#pstat');
+const setStat=t=>{pstat.textContent=t};
+function renderParts(){
+  const t=$('#pq').value.trim().toLowerCase();
+  const a=parts.filter(p=>!t||F.map(k=>p[k]||'').join(' ').toLowerCase().includes(t)).sort((x,y)=>(y.at||0)-(x.at||0));
+  $('#plist').innerHTML=a.length?a.map(p=>`<div class="part"><h3>${esc(p.name)}</h3><div class="pn">${esc(p.num)}</div><div class="meta">${[p.model,p.cat,p.price&&('Paid '+p.price),p.src].filter(Boolean).map(esc).join(' · ')}</div>${p.note?`<p style="margin:6px 0 0">${esc(p.note)}</p>`:''}<div class="row"><button type="button" class="btn" data-copy="${esc(p.id)}">Copy number</button><button type="button" class="btn" data-edit="${esc(p.id)}">Edit</button><button type="button" class="btn" data-del="${esc(p.id)}">Delete</button></div></div>`).join(''):(parts.length?'<p class="empty">No saved part matches that search.</p>':'<p class="empty">Nothing saved yet.</p>');
+  $('#pcopy').classList.toggle('hide',!parts.length);
+}
+$('#pq').addEventListener('input',renderParts);
+async function put(p){if(db){await db.doc('parts/'+p.id).set(p)}else{const i=parts.findIndex(x=>x.id===p.id);if(i<0)parts.push(p);else parts[i]=p;writeLocal();renderParts()}}
+async function del(id){if(db){await db.doc('parts/'+id).delete()}else{parts=parts.filter(x=>x.id!==id);writeLocal();renderParts()}}
+function resetForm(){editing=null;$('#pf').reset();$('#psave').textContent='Save part';$('#pcancel').classList.add('hide')}
+$('#pf').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const p={id:editing||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))};
+  F.forEach(k=>p[k]=fld(k).value.trim());
+  if(!p.name||!p.num)return;
+  p.at=parts.find(x=>x.id===p.id)?.at||Date.now();
+  busy=true;$('#psave').disabled=true;
+  try{await put(p);resetForm();$('#addbox').open=false;toast('Part saved.')}catch(err){setStat('Could not save: '+(err?.message||'try again'))}
+  busy=false;$('#psave').disabled=false;
+});
+$('#pcancel').addEventListener('click',()=>{resetForm();$('#addbox').open=false});
+$('#plist').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy){const p=parts.find(x=>x.id===b.dataset.copy);if(p)copyText(b,p.num,'Copy number');return}
+  if(b.dataset.edit){const p=parts.find(x=>x.id===b.dataset.edit);if(!p)return;editing=p.id;F.forEach(k=>fld(k).value=p[k]||'');$('#psave').textContent='Save changes';$('#pcancel').classList.remove('hide');$('#addbox').open=true;$('#addbox').scrollIntoView({block:'start'});fld('name').focus();return}
+  if(b.dataset.del){
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Delete'}},3000);return}
+    const p=parts.find(x=>x.id===b.dataset.del);if(!p||busy)return;
+    busy=true;try{await del(p.id);lastDel=p;toast('Deleted '+p.name+'.',true)}catch(err){setStat('Could not delete: '+(err?.message||'try again'))}busy=false;
+  }
+});
+$('#pcopy').addEventListener('click',e=>{const txt=parts.map(p=>[p.name,p.num,p.model,p.cat,p.price,p.src,p.note].filter(Boolean).join(' | ')).join('\n');copyText(e.currentTarget,txt,'Copy my whole list')});
+function toast(m,undo){$('#tmsg').textContent=m;$('#tundo').classList.toggle('hide',!undo);$('#toast').classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.add('hide'),undo?7000:2500)}
+$('#tundo').addEventListener('click',async()=>{if(!lastDel)return;const p=lastDel;lastDel=null;$('#toast').classList.add('hide');try{await put(p)}catch{}});
+
+addEventListener('claude:export',e=>{
+  e.detail.setRows('#fixlist',FIX.map(f=>({'Baler':f.k==='round'?'Round':'Small square','System':f.s,'Problem':f.q,'Causes and fixes':f.c.map(([h,d])=>h+': '+d).join(' | '),'Note':f.n||''})));
+  e.detail.setRows('#pblist',PB.map(x=>({'Part':x.n,'Number':x.p,'Older numbers':x.o||'','Fits':x.f.join(', '),'Status':x.ok?'Confirmed':'Check first','Note':x.t||'','Sources':x.s.map(k=>S[k][0]+' '+S[k][1]).join(' | ')})));
+  e.detail.setRows('#plist',parts.map(p=>({'Part':p.name,'Number':p.num,'Model':p.model,'System':p.cat,'Price':p.price,'Source':p.src,'Notes':p.note})));
+});
+
+/* ---------- Claude features (only inside Claude) ---------- */
+const inClaude=!!self.claude?.use;
+if(!inClaude){setStat('Saved on this phone.');$('#askon').classList.add('hide');$('#askoff').classList.remove('hide')}
+else{
+  setStat('Saved on this phone. Connecting the shared list…');
+  (async()=>{
+    let to=setTimeout(()=>setStat('Saved on this phone only.'),10000);
+    try{db=await self.claude.use('db')}catch{db=null}
+    if(!db){clearTimeout(to);setStat('Saved on this phone only.');renderParts();return}
+    const local=readLocal();
+    db.collection('parts').onSnapshot(s=>{
+      clearTimeout(to);
+      parts=s.docs.map(d=>({...d.data(),id:d.id}));
+      const extra=local.filter(l=>!parts.some(p=>p.id===l.id));
+      setStat(extra.length&&!s.metadata?.fromCache?`Shared list. ${extra.length} part${extra.length>1?'s':''} saved only on this phone.`:'Shared list: everyone you share this with sees these parts.');
+      if(extra.length&&!s.metadata?.fromCache&&!$('#pmove')){const b=document.createElement('button');b.id='pmove';b.className='btn';b.textContent='Move them to the shared list';b.style.marginTop='8px';
+        b.addEventListener('click',async()=>{b.disabled=true;for(const p of extra){try{await db.doc('parts/'+p.id).set(p)}catch{}}try{localStorage.removeItem(LK)}catch{}b.remove()});pstat.after(b)}
+      renderParts();
+    },err=>{clearTimeout(to);setStat('Could not load the shared list: '+(err?.message||'try again later'))});
+  })();
+  let sample=null,ctl=null;
+  const ago=$('#ago'),astat=$('#astat'),aout=$('#aout');
+  const tidy=t=>t.replace(/^#+\s*/gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*[-*]\s+/gm,'• ');
+  (async()=>{
+    try{sample=await self.claude.use('sample')}catch{sample=null}
+    if(!sample){astat.textContent='Ask is not available here. The rest of the app works everywhere.';return}
+    ago.disabled=false;astat.textContent='';
+    try{const l=await sample.limits();if(l?.webSearch)$('#awebw').classList.remove('hide')}catch{}
+  })();
+  ago.addEventListener('click',async()=>{
+    const q=$('#aq').value.trim(),m=$('#am').value.trim();
+    if(!q){astat.textContent='Describe what the baler is doing first.';$('#aq').focus();return}
+    ctl=new AbortController();ago.disabled=true;$('#astop').classList.remove('hide');
+    aout.classList.remove('hide');aout.textContent='Thinking…';$('#asrc').textContent='';astat.textContent='';
+    const web=$('#aweb').checked&&!$('#awebw').classList.contains('hide');
+    const prompt=`You are a veteran New Holland hay equipment mechanic helping another experienced mechanic who is standing at the machine with a phone.
+Baler model: ${m||'not given'}.
+Problem: ${q}
+
+Answer in plain text for a small screen: no headings, no tables, no markdown. Short lines.
+1. List the most likely causes in order, most likely first. For each: one line on how to check it, one line on the fix.
+2. If the job has a specific safety risk (flywheel, needles, raised gate, stored hydraulic pressure), say it in one line.
+Use New Holland part names (billhook, twine disc, knife arm, star wheel, needle brake, Roll-Belt, net brake, and so on).
+Never give a part number unless a source you found states it for this model; otherwise say to look it up in the New Holland parts catalog by model and serial number.
+If an adjustment spec differs by model, say to use the operator's manual figure instead of guessing a number.
+Keep it under 250 words.`;
+    try{
+      const r=await sample(prompt,{signal:ctl.signal,modelTier:'default',cache:false,...(web?{webSearch:true}:{}),onText:({text})=>{aout.textContent=tidy(text)}});
+      aout.textContent=tidy(r.text||aout.textContent);
+      const src=(r.sources||[]).filter(s=>/^https?:\/\//.test(s.url||''));
+      if(src.length){const box=$('#asrc');box.textContent='Sources: ';src.forEach((s,i)=>{const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||s.url;box.append(a);if(i<src.length-1)box.append(' · ')})}
+    }catch(err){
+      if(err?.name==='AbortError')astat.textContent='Stopped.';
+      else if(err?.code==='not_granted')astat.textContent='Ask needs permission to use Claude. Tap Ask again and allow it.';
+      else if(err?.code==='rate_limited')astat.textContent='Too many questions just now. Wait a minute and try again.';
+      else{astat.textContent='Could not get an answer: '+(err?.message||'try again');if(err?.text)aout.textContent=tidy(err.text)}
+    }
+    ago.disabled=false;$('#astop').classList.add('hide');ctl=null;
+  });
+  $('#astop').addEventListener('click',()=>ctl?.abort());
+}
+
+/* ---------- Home-screen app ---------- */
+if(/github\.io$/.test(location.hostname)&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dismissed=false;try{dismissed=localStorage.getItem('baler-guide-install')==='1'}catch{}
+if(!inClaude&&!standalone&&!dismissed&&/iPhone|iPad/.test(navigator.userAgent))$('#install').classList.remove('hide');
+$('#instx').addEventListener('click',()=>{$('#install').classList.add('hide');try{localStorage.setItem('baler-guide-install','1')}catch{}});
+
+renderChips();renderFix();renderBook();renderParts();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
